@@ -1,0 +1,5 @@
+pillar,baseline,pruned,distilled
+Data,"Fashion-MNIST (55k train), standard preprocessing",Same data; fine-tune 3 epochs with fixed mask after pruning,"Same data; student trained with teacher soft targets (T=4, alpha=0.5)"
+Model,"3,583,754 params, 13.68 MB, acc 92.57%",Up to 95% target sparsity (global/layerwise) or 10-50% filter pruning; size/acc vary (see curves),"105,866 params, 0.41 MB, acc 90.96% (distilled) vs 91.04% (plain)"
+Compute,"Latency 2.564 ms (batch 1), dense ops",Unstructured sparsity rarely speeds dense CPU kernels (latency ~similar); structured zeros can help only with specialized support,"Latency 0.254 ms (batch 1), much fewer params/ops than teacher"
+Energy,Highest compute footprint (largest model),Potential savings if sparse/structured kernels used; on dense CPU energy/latency often unchanged,Lower inference compute/energy due to compact student model (smallest latency/size among learned models)

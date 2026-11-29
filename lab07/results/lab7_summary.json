@@ -1,0 +1,237 @@
+{
+  "fast_mode": false,
+  "baseline": {
+    "accuracy": 92.57,
+    "params": 3583754,
+    "size_bytes": 14339477,
+    "size_mb": 13.675190925598145,
+    "latency_ms_batch1": 2.5640500243753195,
+    "test_loss": 0.24177257113456727
+  },
+  "magnitude_pruning": {
+    "global": [
+      {
+        "target_sparsity": 0.0,
+        "actual_sparsity": 0.0,
+        "accuracy": 93.19,
+        "latency_ms_batch1": 3.6376499920152128,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 14338437
+      },
+      {
+        "target_sparsity": 0.25,
+        "actual_sparsity": 0.25,
+        "accuracy": 92.67,
+        "latency_ms_batch1": 3.1569499988108873,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 59152566
+      },
+      {
+        "target_sparsity": 0.5,
+        "actual_sparsity": 0.5,
+        "accuracy": 93.15,
+        "latency_ms_batch1": 3.7017999857198447,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 40563446
+      },
+      {
+        "target_sparsity": 0.75,
+        "actual_sparsity": 0.75,
+        "accuracy": 93.37,
+        "latency_ms_batch1": 2.709849999519065,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 21236790
+      },
+      {
+        "target_sparsity": 0.9,
+        "actual_sparsity": 0.9,
+        "accuracy": 93.4,
+        "latency_ms_batch1": 2.6505999849177897,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 8778486
+      },
+      {
+        "target_sparsity": 0.95,
+        "actual_sparsity": 0.95,
+        "accuracy": 92.95,
+        "latency_ms_batch1": 2.7350999880582094,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 4503350
+      }
+    ],
+    "layerwise": [
+      {
+        "target_sparsity": 0.0,
+        "actual_sparsity": 0.0,
+        "accuracy": 93.0,
+        "latency_ms_batch1": 2.7097499987576157,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 14338437
+      },
+      {
+        "target_sparsity": 0.25,
+        "actual_sparsity": 0.25,
+        "accuracy": 93.02,
+        "latency_ms_batch1": 3.292199980933219,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 58184054
+      },
+      {
+        "target_sparsity": 0.5,
+        "actual_sparsity": 0.5,
+        "accuracy": 93.24,
+        "latency_ms_batch1": 2.744150027865544,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 38791990
+      },
+      {
+        "target_sparsity": 0.75,
+        "actual_sparsity": 0.75,
+        "accuracy": 93.2,
+        "latency_ms_batch1": 2.97284999396652,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 19399862
+      },
+      {
+        "target_sparsity": 0.9,
+        "actual_sparsity": 0.8999994418147718,
+        "accuracy": 92.3,
+        "latency_ms_batch1": 2.8896999720018357,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 7764726
+      },
+      {
+        "target_sparsity": 0.95,
+        "actual_sparsity": 0.9499994418147718,
+        "accuracy": 88.6,
+        "latency_ms_batch1": 4.0237999928649515,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 3886390
+      }
+    ]
+  },
+  "structured_pruning": [
+    {
+      "prune_fraction": 0.1,
+      "actual_sparsity": 0.009982026435652406,
+      "accuracy": 93.03,
+      "latency_ms_batch1": 3.4830500080715865
+    },
+    {
+      "prune_fraction": 0.25,
+      "actual_sparsity": 0.025761364651245868,
+      "accuracy": 92.74,
+      "latency_ms_batch1": 2.856850012904033
+    },
+    {
+      "prune_fraction": 0.5,
+      "actual_sparsity": 0.051522729302491736,
+      "accuracy": 92.98,
+      "latency_ms_batch1": 2.6625999889802188
+    }
+  ],
+  "task3_latency_size": {
+    "explanation": "Unstructured (magnitude) pruning sets individual weights to zero but keeps the tensor shapes and dense storage/computation layout unchanged. Standard dense CPU kernels (and many GPU kernels) still perform the same multiply-accumulate operations over all elements, so latency usually does not improve without specialized sparse kernels/hardware. On-disk size can shrink if weights are saved in a sparse format (e.g. COO/CSR) or compressed, but the in-memory/dense .pth and runtime compute often remain the same.",
+    "dense_vs_sparse_examples": [
+      {
+        "target_sparsity": 0.0,
+        "actual_sparsity": 0.0,
+        "accuracy": 93.19,
+        "latency_ms_batch1": 3.6376499920152128,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 14338437
+      },
+      {
+        "target_sparsity": 0.25,
+        "actual_sparsity": 0.25,
+        "accuracy": 92.67,
+        "latency_ms_batch1": 3.1569499988108873,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 59152566
+      },
+      {
+        "target_sparsity": 0.5,
+        "actual_sparsity": 0.5,
+        "accuracy": 93.15,
+        "latency_ms_batch1": 3.7017999857198447,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 40563446
+      },
+      {
+        "target_sparsity": 0.75,
+        "actual_sparsity": 0.75,
+        "accuracy": 93.37,
+        "latency_ms_batch1": 2.709849999519065,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 21236790
+      },
+      {
+        "target_sparsity": 0.9,
+        "actual_sparsity": 0.9,
+        "accuracy": 93.4,
+        "latency_ms_batch1": 2.6505999849177897,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 8778486
+      },
+      {
+        "target_sparsity": 0.95,
+        "actual_sparsity": 0.95,
+        "accuracy": 92.95,
+        "latency_ms_batch1": 2.7350999880582094,
+        "dense_size_bytes": 14338821,
+        "sparse_size_bytes": 4503350
+      }
+    ]
+  },
+  "distillation": {
+    "teacher": {
+      "accuracy": 92.57,
+      "params": 3583754,
+      "size_mb": 13.675190925598145,
+      "latency_ms_batch1": 2.5640500243753195
+    },
+    "student_plain": {
+      "accuracy": 91.04,
+      "params": 105866,
+      "size_mb": 0.4075632095336914,
+      "latency_ms_batch1": 0.17544999718666077
+    },
+    "student_distilled": {
+      "accuracy": 90.96,
+      "params": 105866,
+      "size_mb": 0.40761661529541016,
+      "latency_ms_batch1": 0.2536999818403274
+    },
+    "config": {
+      "T": 4.0,
+      "alpha": 0.5,
+      "epochs": 10
+    }
+  },
+  "efficiency_pillars": [
+    {
+      "pillar": "Data",
+      "baseline": "Fashion-MNIST (55k train), standard preprocessing",
+      "pruned": "Same data; fine-tune 3 epochs with fixed mask after pruning",
+      "distilled": "Same data; student trained with teacher soft targets (T=4, alpha=0.5)"
+    },
+    {
+      "pillar": "Model",
+      "baseline": "3,583,754 params, 13.68 MB, acc 92.57%",
+      "pruned": "Up to 95% target sparsity (global/layerwise) or 10-50% filter pruning; size/acc vary (see curves)",
+      "distilled": "105,866 params, 0.41 MB, acc 90.96% (distilled) vs 91.04% (plain)"
+    },
+    {
+      "pillar": "Compute",
+      "baseline": "Latency 2.564 ms (batch 1), dense ops",
+      "pruned": "Unstructured sparsity rarely speeds dense CPU kernels (latency ~similar); structured zeros can help only with specialized support",
+      "distilled": "Latency 0.254 ms (batch 1), much fewer params/ops than teacher"
+    },
+    {
+      "pillar": "Energy",
+      "baseline": "Highest compute footprint (largest model)",
+      "pruned": "Potential savings if sparse/structured kernels used; on dense CPU energy/latency often unchanged",
+      "distilled": "Lower inference compute/energy due to compact student model (smallest latency/size among learned models)"
+    }
+  ]
+}
