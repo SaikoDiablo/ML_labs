@@ -1,0 +1,44 @@
+{
+  "autograd_verification": {
+    "expression": "((a*b + c)**2).relu().sum()",
+    "a": 2.0,
+    "b": -3.0,
+    "c": 10.0,
+    "custom_grads": {"a": -24.0, "b": 16.0, "c": 8.0},
+    "torch_grads": {"a": -24.0, "b": 16.0, "c": 8.0},
+    "max_abs_diff": 0.0,
+    "passed": true,
+    "threshold": 1e-6
+  },
+  "make_moons_training": {
+    "dataset": "make_moons",
+    "n_samples": 100,
+    "noise": 0.1,
+    "seed": 42,
+    "architecture": "2 -> 8 -> 1, sigmoid, BCE/MSE loss as implemented",
+    "runs": 5,
+    "metric": "median_time_seconds",
+    "custom_value_engine_seconds": 3.1480,
+    "pytorch_seconds": 0.0842,
+    "pytorch_speedup_x": 37.4
+  },
+  "eager_vs_traced": {
+    "model": "Sequential(Linear(100,100), ReLU, Linear(100,10))",
+    "input_shape": [64, 100],
+    "forward_passes": 50,
+    "warmup_passes": 5,
+    "eager_seconds": 0.0091,
+    "jit_trace_seconds": 0.0074,
+    "jit_trace_speedup_x": 1.24,
+    "torch_compile": "Failed - InductorError (MSVC C++ build tools missing on Windows)"
+  },
+  "contiguity": {
+    "tensor_shape": [1000, 1000],
+    "operation": "sum over 1000 iterations",
+    "normal_is_contiguous": true,
+    "transposed_is_contiguous": false,
+    "transposed_contiguous_copy_is_contiguous": true,
+    "transposed_non_contiguous_seconds": 0.2637,
+    "contiguous_copy_seconds": 0.2718
+  }
+}

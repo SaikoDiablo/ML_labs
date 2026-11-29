@@ -1,57 +1,51 @@
-# Lab 5 Report — Frameworks and Automatic Differentiation
+# Lab 5: Frameworks and automatic differentiation
 
-## Goal
-Build a scalar autograd engine from scratch, verify it against PyTorch's autograd, train a tiny model on `make_moons` with both engines to compare speed, and then compare eager vs. compiled/traced execution in PyTorch — including how a non-contiguous tensor affects operation speed.
+## 1. Goal
+The goal of this lab was to implement a scalar automatic-differentiation engine from scratch, verify its gradients against PyTorch autograd, compare training speed on a tiny `make_moons` model, and evaluate eager versus traced/compiled execution in PyTorch, including the effect of tensor contiguity on operation speed.
 
-## Method
-Wrote a `Value` class in `autograd_engine.py` storing data, gradient, parent nodes, and a local backward rule. Implemented `__add__`, `__mul__`, `__pow__`, and `relu`, each building a graph node during the forward pass. Backward pass uses topological sort, sets the output gradient to 1.0, visits nodes in reverse, and **accumulates** gradients so branching works correctly.
+## 2. Method
+I implemented a `Value` class in `src/autograd_engine.py` that stores `data`, `grad`, parent nodes, and a local backward rule. Addition, multiplication, power, and ReLU operations build a computation graph during the forward pass. The `backward()` method performs a topological sort, sets the output gradient to 1.0, traverses nodes in reverse order, and accumulates gradients so branching cases are handled correctly.
 
-Verification: compared my engine vs. `torch.autograd` on `((a*b + c)**2).relu().sum()`. Requirement was max absolute difference < 1e-6.
+For verification, I compared custom gradients against `torch.autograd` on `((a*b + c)**2).relu().sum()` with `a=2.0, b=-3.0, c=10.0`, requiring max absolute difference < 1e-6. For the training comparison, I trained a 2 → 8 → 1 MLP with sigmoid output and BCE/MSE-style training on `make_moons` (100 samples, noise 0.1, seed 42) using both the custom `Value` engine and an equivalent PyTorch model, reporting the median of 5 runs.
 
-Training comparison: 2 → 8 → 1 MLP with sigmoid + BCE, trained with my engine and a PyTorch equivalent, median of 5 runs.
+For execution-mode comparison, I used a small PyTorch model `Sequential(Linear(100,100), ReLU, Linear(100,10))` with input shape `[64,100]`, 5 warm-up passes, and 50 timed forward passes. `torch.compile` failed on this Windows machine due to missing MSVC C++ build tools (`InductorError`), so I used the lab-approved fallback `torch.jit.trace`. For contiguity, I measured summation over 1000 iterations on a 1000×1000 tensor, its transposed non-contiguous view, and a contiguous copy of that view.
 
-Execution modes: small 100 → 100 → 10 model. `torch.compile` failed with `InductorError` (no MSVC C++ build tools on Windows), so I used the lab-approved fallback `torch.jit.trace`.
+## 3. Results table or plot
 
-Contiguity test: summed a non-contiguous tensor (`.t()`) vs. its `.contiguous()` copy, and checked `is_contiguous()`.
-
-Seeds set to 42, timings median-based after warm-up.
-
-## Results
-
-**Autograd verification**
+### Autograd verification
 
 | Quantity | Custom | PyTorch | Max abs diff |
 |---|---:|---:|---:|
-| grad(a) | -24.0 | -24.0 | — |
-| grad(b) | 16.0 | 16.0 | — |
-| grad(c) | 8.0 | 8.0 | **0.0** |
+| grad(a) | -24.0 | -24.0 | 0.0 |
+| grad(b) | 16.0 | 16.0 | 0.0 |
+| grad(c) | 8.0 | 8.0 | 0.0 |
 
-**make_moons training (median of 5 runs)**
+Verification passed: max absolute difference = **0.0** (< 1e-6).
 
-| Engine | Median time | Relative |
+### make_moons training (median of 5 runs)
+
+| Engine | Median time (s) | Relative |
 |---|---:|---:|
-| Custom `Value` engine | 3.1480 s | 37.4× slower |
-| PyTorch | 0.0842 s | 1× |
+| Custom `Value` engine | 3.1480 | 37.4× slower |
+| PyTorch | 0.0842 | 1× |
 
-**Eager vs traced execution**
+### Eager vs traced execution (50 forward passes)
 
-| Mode | Time (50 forward passes) | Speedup |
+| Mode | Time (s) | Speedup vs eager |
 |---|---:|---:|
-| Eager | 0.0091 s | 1× |
-| `torch.jit.trace` | 0.0074 s | **1.24×** |
-| `torch.compile` | Failed — `InductorError` (MSVC C++ build tools missing) | — |
+| Eager | 0.0091 | 1.00× |
+| `torch.jit.trace` | 0.0074 | 1.24× |
+| `torch.compile` | Failed (`InductorError`, MSVC C++ build tools missing) | — |
 
-**Contiguity**
+### Contiguity check (1000×1000 tensor, sum over 1000 iterations)
 
-| Tensor | `is_contiguous()` | Sum time |
+| Tensor | `is_contiguous()` | Sum time (s) |
 |---|---|---:|
-| `a` (normal) | `True` | — |
-| `a.t()` (transposed) | `False` | 0.2637 s |
-| `a.t().contiguous()` | `True` | 0.2718 s |
+| `a` (normal) | True | — |
+| `a.t()` (transposed view) | False | 0.2637 |
+| `a.t().contiguous()` | True | 0.2718 |
 
-The contiguous copy was slightly *slower* here — at this small size, the cost of copying dominates the memory-access savings.
-
-## Conclusions
-1. **My autograd engine matched PyTorch exactly (max abs diff 0.0).** That confirms the topological backward pass and gradient accumulation are correct, including the branching in `a*b + c`.
-2. **PyTorch was ~37× faster on the same tiny model.** My engine loops over Python scalar objects with a Python call per operation; PyTorch runs vectorized C++ ops with BLAS matmul. Basically framework overhead is dominated by the backend, not the math.
-3. **Tracing gave a 1.24× speedup over eager, and the contiguity test was a reminder that theory doesn't always show up in micro-benchmarks.** Tracing helps most when a model has lots of small sequential ops (kernel fusion reduces Python/launch overhead); for tiny models the compile cost can outweigh the gain. Likewise, contiguous memory is supposed to be faster, but at small sizes the copy needed to make it contiguous cost more than the memory-access savings — the theory only pays off at larger sizes.
+## 4. Three conclusions
+1. **The custom autograd engine is correct.** It matched PyTorch gradients exactly on `((a*b + c)**2).relu().sum()` with max absolute difference 0.0, confirming that the topological backward pass and gradient accumulation correctly handle branching in the computation graph.
+2. **PyTorch is much faster because of its optimized backend, not different math.** On the same tiny `make_moons` model, PyTorch was ~37.4× faster (0.0842 s vs 3.1480 s median). The custom engine pays Python object/call overhead per scalar operation, while PyTorch executes vectorized C++/BLAS kernels.
+3. **Compilation/tracing can help, but overhead and benchmark size matter.** `torch.jit.trace` gave a 1.24× speedup over eager execution, while `torch.compile` was unavailable on this Windows setup. The contiguity micro-benchmark also showed that a contiguous copy was slightly slower (0.2718 s vs 0.2637 s) because the copy cost dominated at this size; contiguous memory benefits are more visible in larger or memory-bound workloads.
