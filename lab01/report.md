@@ -1,85 +1,35 @@
+## 1. Goal
+The goal of this lab was to establish a Python environment with strict dependencies, train models on the given dataset, measure key system-level metrics, and evaluate their deployment suitability against Cloud, Edge, Mobile, and TinyML resource budgets.
 
+## 2. Method
+In this lab, Python 3.11.8 was used in a virtual environment with all libraries from `requirements.txt`. A random seed of 42 was created using `random`, `numpy`, and `torch` to ensure reproducible results. The Breast Cancer Wisconsin dataset was split 70/30 with stratification. After training two models, Logistic Regression and Random Forest, it was possible to measure accuracy, training time, single-sample inference latency, model size, and peak RAM usage.
 
-# Lab 1 — Machine Learning Model Benchmarking
+## 3. Results table or plot
 
+### Baseline Accuracy
 
+| Model | Test Accuracy |
+|---|---:|
+| LogisticRegression | 0.9474 |
+| RandomForest | 0.9357 |
 
-## Goal
+### System Metrics
 
+| Model | Accuracy | Train Time (s) | Inference Latency (ms) | Size (Bytes) | Size (KB) | Peak Memory (MB) |
+|---|---:|---:|---:|---:|---:|---:|
+| LogisticRegression | 0.9474 | 0.69250 | 0.0708 | 1055 | 1.03 | 267.73 |
+| RandomForest | 0.9357 | 0.21219 | 3.5399 | 290889 | 284.07 | 268.98 |
 
+### Resource Budgets
 
-The goal of this laboratory was to compare machine-learning models in terms of predictive performance, training time, inference latency, and resource requirements. The experiment focused on the engineering aspects of training and evaluating models in a reproducible environment.
+| Platform | Constraints | Logistic Regression | Random Forest | Notes |
+|---|---|---|---|---|
+| Cloud | RAM >= 1 GB, Latency <= 100 ms, Size <= 500 MB | Yes | Yes | Fits easily. |
+| Edge | RAM 256-1024 MB, Latency <= 50 ms, Size <= 50 MB | Yes | Yes | Fast and light enough. |
+| Mobile | RAM 64-256 MB, Latency <= 20 ms, Size <= 10 MB | Yes | Yes | Both fit mobile limits. |
+| TinyML | RAM <= 256 KB, Latency <= 10 ms, Size <= 100 KB | Yes | No | Random Forest (284 KB) is too large for the 100 KB limit. |
 
-
-
-## Method
-
-
-
-The Breast Cancer Wisconsin dataset included in scikit-learn was used. It contains 569 samples and 30 numerical features. No manual dataset download was required because the dataset is bundled with scikit-learn.
-
-
-
-The data was split into training and test sets using a 70/30 ratio. Stratified sampling was used, and random seed 42 was specified to make the experiment reproducible. The training set contained 398 samples, while the test set contained 171 samples.
-
-
-
-Two models were evaluated:
-
-
-
-1. Logistic Regression with StandardScaler and a maximum of 1,000 iterations.
-
-2. Random Forest with 100 decision trees.
-
-
-
-Training time was measured after one warm-up run. Each model was trained five times, and the median training time was reported.
-
-
-
-Single-sample inference latency was measured over 100 predictions after one warm-up prediction. The median latency was reported.
-
-
-
-Accuracy and F1 score were calculated on the held-out test set. The trained models were saved using joblib. Their serialized file sizes were measured. Process memory was recorded after training, together with the change from the pre-training measurement.
-
-
-
-The experiment was executed using Python 3.11.8 on the CPU. The installed package versions are documented in `results/versions.txt`.
-
-
-
-## Results
-
-| Metric | Logistic Regression | Random Forest |
-|---|---:|---:|
-| Test accuracy | 0.9883 | 0.9357 |
-| F1 score | 0.9907 | 0.9488 |
-| Median training time | 0.006856 s | 0.119424 s |
-| Median inference latency | 0.520350 ms | 3.449950 ms |
-| Saved model size | 3.17 KiB | 285.01 KiB |
-| Process memory after training | 157.12 MiB | 157.53 MiB |
-
-
-
-The comparison plot is saved in `results/model\_comparison.png`. Detailed measurements are stored in the CSV files in the results directory.
-
-
-
-## Conclusions
-
-
-
-1. **Predictive performance:** Logistic Regression achieved an accuracy of 98.83% and an F1 score of 99.07%, outperforming Random Forest on this test split. Random Forest achieved an accuracy of 93.57% and an F1 score of 94.88%.
-
-
-
-2. **Performance:** Logistic Regression had a median training time of approximately 6.86 milliseconds and median single-sample inference latency of approximately 0.52 milliseconds. Random Forest required approximately 119.42 milliseconds for training and 3.45 milliseconds for single-sample inference. In this experiment, Logistic Regression was faster for both operations.
-
-
-
-3. **Resource requirements:** The serialized Logistic Regression model was approximately 3.17 KiB, compared with 285.01 KiB for Random Forest. Therefore, Logistic Regression had a substantially smaller saved model file. The recorded process-memory values include the Python interpreter and loaded libraries; they do not represent memory required by the model alone. Deployment suitability must be evaluated against the actual memory, model-size, and latency limits specified for each target environment.
-
-
-
+## 4. Three conclusions
+1. Logistic Regression performed slightly better than Random Forest on this dataset and was about 50 times faster in inference.
+2. Random Forest requires much more disk storage because it saves 100 decision trees.
+3. Both models fit Cloud, Edge, and Mobile platforms. But only Logistic Regression meets the TinyML limits because Random Forest exceeds the 100 KB size ceiling.
