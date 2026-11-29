@@ -1,8 +1,8 @@
 ## 1. Goal
-The goal of this lab was to establish a Python environment with strict dependencies, train models on the given dataset, measure key system-level metrics, and evaluate their deployment suitability against Cloud, Edge, Mobile, and TinyML resource budgets.
+The goal of this lab was to set up a reproducible Python environment with pinned dependencies, train baseline models on the Breast Cancer Wisconsin dataset, measure system-level performance metrics, and assess whether each model fits the resource constraints of Cloud, Edge, Mobile, and TinyML deployment targets.
 
 ## 2. Method
-In this lab, Python 3.11.8 was used in a virtual environment with all libraries from `requirements.txt`. A random seed of 42 was created using `random`, `numpy`, and `torch` to ensure reproducible results. The Breast Cancer Wisconsin dataset was split 70/30 with stratification. After training two models, Logistic Regression and Random Forest, it was possible to measure accuracy, training time, single-sample inference latency, model size, and peak RAM usage.
+The experiment was run in a Python 3.11.8 virtual environment with the packages specified in `requirements.txt`. To make results reproducible, I fixed the random seed to 42 in `random`, `numpy`, and `torch`. The dataset was loaded with `load_breast_cancer` and split into 70% training and 30% test data using stratified sampling. I trained two baseline models: `LogisticRegression(max_iter=1000, random_state=42)` and `RandomForestClassifier(n_estimators=100, random_state=42)`. For both models, I recorded test accuracy, training time as the median of 5 runs after 1 warm-up, single-sample inference latency as the median of 100 runs, serialized model size in bytes/KB using `joblib.dump`, and peak RAM usage during execution.
 
 ## 3. Results table or plot
 
@@ -24,12 +24,12 @@ In this lab, Python 3.11.8 was used in a virtual environment with all libraries 
 
 | Platform | Constraints | Logistic Regression | Random Forest | Notes |
 |---|---|---|---|---|
-| Cloud | RAM >= 1 GB, Latency <= 100 ms, Size <= 500 MB | Yes | Yes | Fits easily. |
-| Edge | RAM 256-1024 MB, Latency <= 50 ms, Size <= 50 MB | Yes | Yes | Fast and light enough. |
-| Mobile | RAM 64-256 MB, Latency <= 20 ms, Size <= 10 MB | Yes | Yes | Both fit mobile limits. |
-| TinyML | RAM <= 256 KB, Latency <= 10 ms, Size <= 100 KB | Yes | No | Random Forest (284 KB) is too large for the 100 KB limit. |
+| Cloud | RAM >= 1 GB, Latency <= 100 ms, Size <= 500 MB | Yes | Yes | Both models are well within Cloud limits. |
+| Edge | RAM 256-1024 MB, Latency <= 50 ms, Size <= 50 MB | Yes | Yes | Both satisfy Edge latency and size requirements. |
+| Mobile | RAM 64-256 MB, Latency <= 20 ms, Size <= 10 MB | Yes | Yes | Both models remain within Mobile constraints. |
+| TinyML | RAM <= 256 KB, Latency <= 10 ms, Size <= 100 KB | Yes | No | Logistic Regression fits, but Random Forest exceeds the 100 KB storage limit. |
 
 ## 4. Three conclusions
-1. Logistic Regression performed slightly better than Random Forest on this dataset and was about 50 times faster in inference.
-2. Random Forest requires much more disk storage because it saves 100 decision trees.
-3. Both models fit Cloud, Edge, and Mobile platforms. But only Logistic Regression meets the TinyML limits because Random Forest exceeds the 100 KB size ceiling.
+1. Logistic Regression achieved slightly higher test accuracy (0.9474 vs 0.9357) and much lower single-sample inference latency (0.0708 ms vs 3.5399 ms), making it the more efficient model for prediction.
+2. Random Forest trained faster in this measurement, but its serialized size was substantially larger (284.07 KB vs 1.03 KB) because storing an ensemble of 100 trees requires far more space than a single linear model.
+3. Both models can be deployed on Cloud, Edge, and Mobile targets under the given budgets; however, only Logistic Regression is suitable for TinyML, since Random Forest’s 284.07 KB model size exceeds the 100 KB limit.
