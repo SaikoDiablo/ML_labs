@@ -1,0 +1,71 @@
+{
+  "project": "TrashNet waste classification",
+  "dataset": "TrashNet",
+  "classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "seed": 42,
+  "baseline_model": "MobileNetV3-Small",
+  "input_size": [
+    224,
+    224
+  ],
+  "metrics": {
+    "test_accuracy": 0.8578947368421053,
+    "test_macro_f1": 0.842584275698994,
+    "test_loss": 0.5103432184771488
+  },
+  "per_class": {
+    "cardboard": {
+      "precision": 0.9310344827586207,
+      "recall": 0.9,
+      "f1": 0.9152542372881356,
+      "support": 60
+    },
+    "glass": {
+      "precision": 0.8873239436619719,
+      "recall": 0.8289473684210527,
+      "f1": 0.8571428571428571,
+      "support": 76
+    },
+    "metal": {
+      "precision": 0.7727272727272727,
+      "recall": 0.8225806451612904,
+      "f1": 0.796875,
+      "support": 62
+    },
+    "paper": {
+      "precision": 0.8571428571428571,
+      "recall": 0.9438202247191011,
+      "f1": 0.8983957219251337,
+      "support": 89
+    },
+    "plastic": {
+      "precision": 0.8266666666666667,
+      "recall": 0.8493150684931506,
+      "f1": 0.8378378378378378,
+      "support": 73
+    },
+    "trash": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "support": 20
+    }
+  },
+  "artifacts": {
+    "model_path": "models/baseline_mobilenetv3_small.pth",
+    "confusion_matrix": "results\\confusion_matrix.png",
+    "split_file": "results/split.json"
+  }
+}

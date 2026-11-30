@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 32,
+  "lr": 0.001,
+  "image_size": 224,
+  "model": "MobileNetV3-Small",
+  "best_val_acc": 0.8865435356200527,
+  "model_path": "models\\baseline_mobilenetv3_small.pth",
+  "split_file": "results/split.json"
+}

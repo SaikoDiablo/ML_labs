@@ -1,0 +1,49 @@
+{
+  "dataset_dir": "C:\\university\\3rd year\\5th semester\\Machine Learning\\trashnet-project\\data\\trashnet\\dataset-resized",
+  "total_valid_images": 2527,
+  "class_counts": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "invalid_images": [],
+  "num_invalid_images": 0,
+  "split_summary": {
+    "train": {
+      "count": 1768,
+      "class_counts": {
+        "plastic": 337,
+        "cardboard": 282,
+        "metal": 287,
+        "paper": 416,
+        "glass": 350,
+        "trash": 96
+      }
+    },
+    "val": {
+      "count": 379,
+      "class_counts": {
+        "paper": 89,
+        "glass": 75,
+        "plastic": 72,
+        "cardboard": 61,
+        "metal": 61,
+        "trash": 21
+      }
+    },
+    "test": {
+      "count": 380,
+      "class_counts": {
+        "metal": 62,
+        "plastic": 73,
+        "cardboard": 60,
+        "glass": 76,
+        "paper": 89,
+        "trash": 20
+      }
+    }
+  }
+}
