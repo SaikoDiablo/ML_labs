@@ -34,11 +34,9 @@ def main():
     args = parser.parse_args()
     fast = args.fast or os.environ.get("LAB_FAST", "0") == "1"
 
-    # Fast mode is for quickly generating Lab 7 artifacts/Lab 8 handoff on CPU.
-    # For full graded results, run without --fast.
     if fast:
         baseline_epochs, finetune_epochs, distill_epochs = 2, 1, 3
-        max_train_batches = 120  # ~15k samples/epoch on batch 128
+        max_train_batches = 120  
         latency_runs, latency_warmup = 30, 5
         print("FAST MODE enabled: reduced epochs/batches for quicker run.")
     else:
@@ -53,7 +51,7 @@ def main():
 
     summary = {"fast_mode": fast}
 
-    # Task 1: oversized baseline (~1M params)
+  
     print("\n=== Task 1: Oversized baseline CNN ===")
     baseline = OversizedCNN().to(device)
     base_params = count_parameters(baseline)
@@ -70,7 +68,6 @@ def main():
         "size_mb": bytes_to_mb(base_size), "latency_ms_batch1": base_latency, "test_loss": base_loss
     }
 
-    # Task 2: magnitude pruning (global and per-layer) at sparsity targets
     sparsity_targets = [0.0, 0.25, 0.5, 0.75, 0.9, 0.95]
     pruning_results = {"global": [], "layerwise": []}
 
@@ -97,12 +94,10 @@ def main():
             }
             pruning_results[mode].append(row)
             print(f"Result: acc={acc:.2f}% actual_sparsity={actual_s:.3f} dense={bytes_to_kb(dense_bytes):.1f}KB sparse={bytes_to_kb(sparse_bytes):.1f}KB latency={lat:.3f}ms")
-            # Save a representative pruned model for Lab 8 handoff
             if mode == "global" and abs(s - 0.5) < 1e-9:
                 save_model_size(RESULTS_DIR / "pruned_model.pth", model_p.state_dict())
                 print("Saved representative pruned model to results/pruned_model.pth")
 
-    # Structured pruning: remove whole filters by L2 norm at [10%,25%,50%]
     structured_fracs = [0.10, 0.25, 0.50]
     structured_results = []
     print("\n=== Task 2: Structured pruning (filter L2 norm) ===")
@@ -121,7 +116,6 @@ def main():
     summary["magnitude_pruning"] = pruning_results
     summary["structured_pruning"] = structured_results
 
-    # Task 2 plots: accuracy vs sparsity
     plt.figure(figsize=(7, 5))
     for mode, label in [("global", "Magnitude (global)"), ("layerwise", "Magnitude (per-layer)")]:
         xs = [r["actual_sparsity"] for r in pruning_results[mode]]
@@ -149,8 +143,7 @@ def main():
     plt.savefig(RESULTS_DIR / "structured_pruning_accuracy_vs_sparsity.png", dpi=200)
     plt.close()
 
-    # Task 3: latency and dense vs sparse on-disk size comparison (use global pruning results)
-    # Pick representative sparsities
+    # Task 3: latency and dense vs sparse on-disk size comparison 
     task3 = {
         "explanation": (
             "Unstructured (magnitude) pruning sets individual weights to zero but keeps the tensor shapes and "
@@ -168,7 +161,6 @@ def main():
     teacher = copy.deepcopy(baseline)
     teacher.eval()
 
-    # Student without teacher
     student_plain = StudentCNN().to(device)
     student_plain_params = count_parameters(student_plain)
     print(f"Student parameters: {student_plain_params:,}")
@@ -177,7 +169,6 @@ def main():
     plain_lat = measure_latency(student_plain, device, batch_size=1, runs=latency_runs, warmup=latency_warmup)
     plain_size = save_model_size(RESULTS_DIR / "student_plain.pth", student_plain.state_dict())
 
-    # Student with teacher (distillation)
     student_distill = StudentCNN().to(device)
     train_student(student_distill, train_loader, val_loader, device, teacher=teacher, epochs=distill_epochs, lr=1e-3, T=4.0, alpha=0.5, max_train_batches=max_train_batches)
     _, distill_acc = evaluate(student_distill, test_loader, device)
@@ -191,8 +182,7 @@ def main():
         "config": {"T": 4.0, "alpha": 0.5, "epochs": distill_epochs}
     }
 
-    # Task 5: summary table organized by Ch.9 efficiency pillars (data, model, compute, energy)
-    # Energy not directly measured without codecarbon hardware integration; provide qualitative/estimated note.
+    # Task 5: summary table organized by Ch.9 efficiency pillars 
     efficiency_table = [
         {"pillar": "Data", "baseline": "Fashion-MNIST (55k train), standard preprocessing", "pruned": "Same data; fine-tune 3 epochs with fixed mask after pruning", "distilled": "Same data; student trained with teacher soft targets (T=4, alpha=0.5)"},
         {"pillar": "Model", "baseline": f"{base_params:,} params, {bytes_to_mb(base_size):.2f} MB, acc {base_acc:.2f}%", "pruned": f"Up to {0.95*100:.0f}% target sparsity (global/layerwise) or 10-50% filter pruning; size/acc vary (see curves)", "distilled": f"{student_plain_params:,} params, {bytes_to_mb(distill_size):.2f} MB, acc {distill_acc:.2f}% (distilled) vs {plain_acc:.2f}% (plain)"},
@@ -205,7 +195,7 @@ def main():
     with open(RESULTS_DIR / "lab7_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    # CSVs for graded evidence
+    # CSVs 
     def write_csv(path, rows, fieldnames):
         with open(path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fieldnames)
