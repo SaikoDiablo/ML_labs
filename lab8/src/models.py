@@ -2,7 +2,6 @@ import torch.nn as nn
 
 
 class OversizedCNN(nn.Module):
-    """Same oversized CNN as Lab 7 (~1M+ params)."""
 
     def __init__(self):
         super().__init__()
@@ -28,7 +27,6 @@ class OversizedCNN(nn.Module):
 
 
 class StudentCNN(nn.Module):
-    """Smaller student CNN from Lab 7 (~100k params)."""
 
     def __init__(self):
         super().__init__()
