@@ -18,7 +18,7 @@ pip install -r requirements.txt
 
 ## 1) Data pipeline
 
-Downloads/prepares TrashNet (or uses an existing local copy) and creates a reproducible stratified 70/15/15 split.
+Downloads TrashNet and creates a reproducible stratified 70/15/15 split.
 
 ```powershell
 python src/data_pipeline.py --data-dir data --output-dir results
@@ -29,7 +29,7 @@ Outputs:
 - `results/data_summary.json` - validation/ingestion summary
 - `data/trashnet/` - prepared dataset (ignored by git)
 
-The pipeline uses `seed=42`, checks for readable/valid images, and keeps the test split untouched by training-time fitting.
+The pipeline uses `seed=42`, checks for readable images, and keeps the test split untouched by training-time fitting.
 
 ## 2) Train baseline
 
@@ -52,16 +52,6 @@ python src/eval.py --data-dir data --split-file results/split.json --model-path 
 ```
 
 Outputs:
-- `results/metrics.json` (Task 6 required)
+- `results/metrics.json` 
 - `results/confusion_matrix.png`
 
-## Task 6 deliverables
-- [x] Data pipeline code (`src/data_pipeline.py`)
-- [x] Baseline training/eval code (`src/train_baseline.py`, `src/eval.py`)
-- [ ] Trained baseline model committed (`models/baseline_mobilenetv3_small.pth`) - generate by running training
-- [ ] `results/metrics.json` with real test results - generate by running evaluation
-
-## Notes
-- Raw dataset is excluded by `.gitignore`.
-- The TrashNet source commonly used is https://github.com/garythung/trashnet. Verify dataset license/terms before redistribution.
-- After the baseline, planned optimization: INT8 post-training quantization, then pruning/fine-tuning if needed to meet size/latency targets.
