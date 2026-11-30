@@ -1,0 +1,27 @@
+[
+  {
+    "num_workers": 0,
+    "epoch_time_s": 26.338281600008486,
+    "throughput_samples_s": 2088.215200796634
+  },
+  {
+    "num_workers": 1,
+    "epoch_time_s": 25.21619040000951,
+    "throughput_samples_s": 2181.1383530788717
+  },
+  {
+    "num_workers": 2,
+    "epoch_time_s": 34.72269190000952,
+    "throughput_samples_s": 1583.9785739649096
+  },
+  {
+    "num_workers": 4,
+    "epoch_time_s": 52.040404400002444,
+    "throughput_samples_s": 1056.871110709459
+  },
+  {
+    "num_workers": 8,
+    "epoch_time_s": 156.82044900002074,
+    "throughput_samples_s": 350.71956719109204
+  }
+]

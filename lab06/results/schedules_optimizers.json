@@ -1,0 +1,32 @@
+[
+  {
+    "setting": "Adam+step",
+    "test_acc": 89.22,
+    "test_loss": 0.2934939201593399,
+    "best_val_acc": 89.86
+  },
+  {
+    "setting": "Adam+cosine",
+    "test_acc": 90.21,
+    "test_loss": 0.26983641917705536,
+    "best_val_acc": 90.88
+  },
+  {
+    "setting": "Adam+plateau",
+    "test_acc": 89.94,
+    "test_loss": 0.2778929612636566,
+    "best_val_acc": 90.64
+  },
+  {
+    "setting": "sgd_momentum+cosine",
+    "test_acc": 86.24,
+    "test_loss": 0.3917113742351532,
+    "best_val_acc": 86.24
+  },
+  {
+    "setting": "adam+cosine",
+    "test_acc": 90.21,
+    "test_loss": 0.26983641917705536,
+    "best_val_acc": 90.88
+  }
+]

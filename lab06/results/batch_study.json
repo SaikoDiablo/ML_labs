@@ -1,0 +1,32 @@
+[
+  {
+    "batch_size": 32,
+    "throughput_samples_s": 879.8299506901357,
+    "peak_memory_mb": null,
+    "final_test_accuracy": 90.05
+  },
+  {
+    "batch_size": 64,
+    "throughput_samples_s": 1287.1342712983612,
+    "peak_memory_mb": null,
+    "final_test_accuracy": 90.09
+  },
+  {
+    "batch_size": 128,
+    "throughput_samples_s": 1814.792332041942,
+    "peak_memory_mb": null,
+    "final_test_accuracy": 89.2
+  },
+  {
+    "batch_size": 256,
+    "throughput_samples_s": 1789.6303921265853,
+    "peak_memory_mb": null,
+    "final_test_accuracy": 88.83
+  },
+  {
+    "batch_size": 512,
+    "throughput_samples_s": 1775.8300387814886,
+    "peak_memory_mb": null,
+    "final_test_accuracy": 87.79
+  }
+]

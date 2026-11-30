@@ -1,0 +1,8 @@
+variant,accuracy,latency_ms_batch1,size_mb,notes
+baseline_fp32,92.57,3.9419999811798334,13.675206184387207,fp32 baseline
+pruned_fp32,93.15,9.497350023593754,13.675175666809082,pruned from Lab 7/fallback
+distilled_fp32,90.96,0.6977000157348812,0.4075765609741211,distilled student
+dynamic_quant_baseline,92.6,3.566350002074614,4.4821062088012695,"dynamic PTQ, backend=onednn"
+static_quant_baseline,92.53,1.352849998511374,3.441695213317871,"static PTQ, backend=onednn, calib=500"
+pruned_plus_dynamic_quant,93.22,9.219450003001839,4.481816291809082,pruned + dynamic PTQ
+distilled_plus_dynamic_quant,90.93,1.0025000374298543,0.12004375457763672,distilled + dynamic PTQ

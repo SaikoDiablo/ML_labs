@@ -1,0 +1,115 @@
+{
+  "device": "cpu",
+  "backend": "onednn",
+  "supported_quantized_engines": [
+    "onednn"
+  ],
+  "manual_quantization_tensor": "features.0.weight",
+  "manual_quantization": [
+    {
+      "tensor": "features.0.weight",
+      "bits": 8,
+      "per_tensor_mse": 1.214043209074589e-06,
+      "per_tensor_scale": 0.003812772317195502,
+      "per_channel_mse": 5.230668307376618e-07,
+      "per_channel_scale_mean": 0.0026832956355065107,
+      "per_channel_scale_std": 0.00048468279419466853
+    },
+    {
+      "tensor": "features.0.weight",
+      "bits": 4,
+      "per_tensor_mse": 0.0003857145784422755,
+      "per_tensor_scale": 0.0691745834691184,
+      "per_channel_mse": 0.00017917771765496582,
+      "per_channel_scale_mean": 0.04868265613913536,
+      "per_channel_scale_std": 0.008793530985713005
+    },
+    {
+      "tensor": "features.0.weight",
+      "bits": 2,
+      "per_tensor_mse": 0.023419873788952827,
+      "per_tensor_scale": 0.48422208428382874,
+      "per_channel_mse": 0.009961836971342564,
+      "per_channel_scale_mean": 0.34077852964401245,
+      "per_channel_scale_std": 0.061554715037345886
+    }
+  ],
+  "dynamic_quant": {
+    "accuracy": 92.6,
+    "loss": 0.24144444417953492,
+    "latency_ms_batch1": 3.566350002074614,
+    "size_mb": 4.4821062088012695
+  },
+  "static_quant": {
+    "accuracy": 92.53,
+    "loss": 0.2416907407283783,
+    "latency_ms_batch1": 1.352849998511374,
+    "size_mb": 3.441695213317871,
+    "backend": "onednn",
+    "calibration_images": 500
+  },
+  "onnx_validation": {
+    "matches_within_atol": true,
+    "atol": 0.0001,
+    "max_abs_diff": 1.9073486328125e-06,
+    "mean_abs_diff": 8.702278364580707e-07
+  },
+  "onnx_runtime_latency_ms_batch1": 2.428200008580461,
+  "variants": [
+    {
+      "variant": "baseline_fp32",
+      "accuracy": 92.57,
+      "latency_ms_batch1": 3.9419999811798334,
+      "size_mb": 13.675206184387207,
+      "notes": "fp32 baseline"
+    },
+    {
+      "variant": "pruned_fp32",
+      "accuracy": 93.15,
+      "latency_ms_batch1": 9.497350023593754,
+      "size_mb": 13.675175666809082,
+      "notes": "pruned from Lab 7/fallback"
+    },
+    {
+      "variant": "distilled_fp32",
+      "accuracy": 90.96,
+      "latency_ms_batch1": 0.6977000157348812,
+      "size_mb": 0.4075765609741211,
+      "notes": "distilled student"
+    },
+    {
+      "variant": "dynamic_quant_baseline",
+      "accuracy": 92.6,
+      "latency_ms_batch1": 3.566350002074614,
+      "size_mb": 4.4821062088012695,
+      "notes": "dynamic PTQ, backend=onednn"
+    },
+    {
+      "variant": "static_quant_baseline",
+      "accuracy": 92.53,
+      "latency_ms_batch1": 1.352849998511374,
+      "size_mb": 3.441695213317871,
+      "notes": "static PTQ, backend=onednn, calib=500"
+    },
+    {
+      "variant": "pruned_plus_dynamic_quant",
+      "accuracy": 93.22,
+      "latency_ms_batch1": 9.219450003001839,
+      "size_mb": 4.481816291809082,
+      "notes": "pruned + dynamic PTQ"
+    },
+    {
+      "variant": "distilled_plus_dynamic_quant",
+      "accuracy": 90.93,
+      "latency_ms_batch1": 1.0025000374298543,
+      "size_mb": 0.12004375457763672,
+      "notes": "distilled + dynamic PTQ"
+    }
+  ],
+  "deployment_recommendations": {
+    "cloud": "Choose highest-accuracy variant meeting service latency/SLA (often fp32 baseline or distilled fp32) if compute is plentiful.",
+    "edge": "Choose balanced accuracy-latency-size variant (distilled or pruned+quantized) within device CPU/GPU/NPU constraints.",
+    "mobile": "Prefer small size and low latency (distilled+quantized/static-quantized) with acceptable accuracy drop.",
+    "tinyml": "Prefer smallest/most quantized variant that fits memory/compute; may require further INT8-aware optimization or smaller architecture."
+  }
+}
