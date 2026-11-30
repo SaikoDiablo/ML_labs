@@ -56,7 +56,7 @@ def quick_train(model, train_loader, val_loader, device, epochs=3, lr=1e-3):
 
 def summarize_model(name, model, test_loader, device, size_path=None):
     loss, acc = evaluate(model, device=device, loader=test_loader) if False else None
-    # evaluate expects (model, loader, device)
+    # evaluate expects 
     loss, acc = evaluate(model, test_loader, device)
     lat = measure_latency(model, device, batch_size=1, runs=100, warmup=10)
     size_bytes = model_size_bytes(size_path) if size_path and Path(size_path).exists() else None
@@ -73,7 +73,6 @@ def main():
     train_set, train_loader, val_loader, test_loader = get_dataloaders(BATCH_SIZE, SEED, DATA_ROOT)
     calib = calibration_loader(train_set, n=500, seed=SEED, batch_size=32)
 
-    # ===== Prepare base models (from Lab 7 if available) =====
     baseline = OversizedCNN()
     loaded_base = try_load_state(baseline, LAB7_RESULTS / "baseline_cnn.pth")
     if not loaded_base:
@@ -89,9 +88,8 @@ def main():
         print("Distilled student not found; training quick fallback student...")
         quick_train(student_distilled, train_loader, val_loader, device, epochs=3)
 
-    # Pruned model: use baseline with simple global magnitude mask as fallback/pruned representative
+    # Pruned model
     pruned = copy.deepcopy(baseline)
-    # load if a pruned model was saved; otherwise create a quick 50% global magnitude pruned+finetuned model
     pruned_path = LAB7_RESULTS / "pruned_model.pth"
     if not try_load_state(pruned, pruned_path):
         print("Creating fallback pruned model (50% global magnitude, 1 finetune epoch)...")
@@ -104,7 +102,6 @@ def main():
                     p.mul_((p.abs() > thresh).float())
         quick_train(pruned, train_loader, val_loader, device, epochs=1)
 
-    # ===== Task 1: Manual quantization =====
     print("\n=== Task 1: Manual quantization ===")
     tensor_name, manual_rows = run_manual_quantization(baseline.cpu(), tensor_name=None)
     print("Quantized tensor:", tensor_name)
@@ -113,7 +110,6 @@ def main():
     write_csv(RESULTS / "manual_quantization.csv", manual_rows,
               ["tensor","bits","per_tensor_mse","per_tensor_scale","per_channel_mse","per_channel_scale_mean","per_channel_scale_std"])
 
-    # ===== Task 2: Dynamic PTQ =====
     print("\n=== Task 2: Dynamic PTQ ===")
     backend = get_quant_backend()
     supported_engines = list(getattr(torch.backends.quantized, "supported_engines", []))
@@ -146,7 +142,6 @@ def main():
                 print("Dynamic quantization failed:", e)
                 dyn_model = dyn_acc = dyn_loss = dyn_lat = dyn_size = None
 
-    # ===== Task 3: Static PTQ =====
     print("\n=== Task 3: Static PTQ ===")
     static_model = st_acc = st_loss = st_lat = st_size = used_backend = None
     if backend == "none":
@@ -164,7 +159,6 @@ def main():
             print("Static quantization failed:", e)
             static_model, st_acc, st_loss, st_lat, st_size, used_backend = None, None, None, None, None, backend
 
-    # ===== Task 4: ONNX export and validation =====
     print("\n=== Task 4: ONNX export and validation ===")
     onnx_path = RESULTS / "baseline.onnx"
     export_to_onnx(baseline.cpu(), onnx_path)
@@ -173,7 +167,6 @@ def main():
     print("ONNX validation:", val)
     print("ONNX Runtime latency ms:", ort_lat)
 
-    # ===== Task 5: Combine pruned/distilled with quantization and compare =====
     print("\n=== Task 5: Variant comparison ===")
     variants = []
 
