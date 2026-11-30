@@ -7,7 +7,7 @@ from utils import evaluate
 
 def distillation_loss(student_logits, teacher_logits, labels, T=4.0, alpha=0.5):
     ce = F.cross_entropy(student_logits, labels)
-    # KL(softmax(teacher/T) || softmax(student/T)) in common notation; PyTorch KLDivLoss expects log-probs as input
+    # KL; PyTorch KLDivLoss 
     p_t = F.log_softmax(student_logits / T, dim=1)
     p_s = F.softmax(teacher_logits / T, dim=1)
     kl = F.kl_div(p_t, p_s, reduction="batchmean") * (T * T)
