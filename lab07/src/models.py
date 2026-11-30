@@ -3,7 +3,6 @@ import torch.nn as nn
 
 
 class OversizedCNN(nn.Module):
-    """Oversized baseline CNN for Fashion-MNIST (~1M params)."""
 
     def __init__(self):
         super().__init__()
