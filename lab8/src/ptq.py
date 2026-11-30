@@ -7,7 +7,6 @@ from torch.utils.data import DataLoader
 
 
 def get_quant_backend():
-    # Intel/AMD -> fbgemm, Apple Silicon -> qnnpack; fall back to supported engine
     supported = list(getattr(torch.backends.quantized, "supported_engines", []))
     machine = platform.machine().lower()
     system = platform.system().lower()
@@ -21,7 +20,6 @@ def get_quant_backend():
 
 
 def apply_dynamic_quantization(model):
-    """Task 2: Post-training dynamic quantization (typically quantizes Linear layers)."""
     model_cpu = copy.deepcopy(model).cpu().eval()
     qmodel = torch.ao.quantization.quantize_dynamic(
         model_cpu,
@@ -32,7 +30,6 @@ def apply_dynamic_quantization(model):
 
 
 class StaticQuantWrapper(nn.Module):
-    """Wrapper to add Quant/DeQuant stubs for static quantization eager/fx compatibility."""
 
     def __init__(self, model):
         super().__init__()
@@ -51,8 +48,6 @@ def fuse_model_for_static(model):
     """Fuse Conv+ReLU and Linear+ReLU where possible (in-place on copy)."""
     m = copy.deepcopy(model).cpu().eval()
     # Fuse features: (Conv,ReLU), (Conv,ReLU)
-    # Our OversizedCNN/StudentCNN use Sequential with [Conv,ReLU,Conv,ReLU,Pool,Conv,ReLU,Pool] / etc.
-    # We'll fuse by index patterns.
     def fuse_seq(seq):
         # fuse adjacent Conv/Linear + ReLU
         children = list(seq.named_children())
@@ -73,7 +68,6 @@ def fuse_model_for_static(model):
 
 
 def apply_static_quantization(model, calib_loader: DataLoader, backend=None):
-    """Task 3: Static PTQ with calibration on representative subset."""
     backend = backend or get_quant_backend()
     torch.backends.quantized.engine = backend
 
