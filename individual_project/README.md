@@ -116,7 +116,7 @@ Logs go to `logs/requests.jsonl` and `logs/alerts.jsonl`; alerts fire when the K
 
 ### CI
 
-`.github/workflows/ci.yml` installs CPU-only PyTorch and the requirements, then runs `pytest -q`. In the `ML_labs` monorepo the workflow that GitHub runs is `.github/workflows/project-ci.yml` at the repository root.
+`.github/workflows/ci.yml` installs CPU-only PyTorch and the requirements, then runs `pytest -q`. In the `ML_labs` monorepo the workflow that GitHub runs is `.github/workflows/project-ci.yml` at the repository root. Current status: green on commit `15dd82d` ([run 49632607309](https://github.com/SaikoDiablo/ML_labs/actions/runs/49632607309)); the earlier red run happened because `tests/data` was hidden by the dataset ignore rule.
 
 ## Milestone checklist
 

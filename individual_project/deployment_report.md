@@ -43,7 +43,7 @@ Offline p50 is 27.7 ms, which meets the 50 ms batch-1 target. Online p50 at one 
 
 ### CI
 
-`.github/workflows/ci.yml` installs CPU-only PyTorch plus the requirements and runs `pytest -q` on every push. The workflow that GitHub actually runs in the monorepo is `.github/workflows/project-ci.yml`. A green run is recorded in `results/ci_pass.txt` (19 passed, exit code 0).
+`.github/workflows/ci.yml` installs CPU-only PyTorch plus the requirements and runs `pytest -q` on every push. The workflow that GitHub actually runs in the monorepo is `.github/workflows/project-ci.yml`. The run for commit `15dd82d` passed ([run 49632607309](https://github.com/SaikoDiablo/ML_labs/actions/runs/49632607309)); the first attempt failed because `tests/data` was covered by the dataset ignore rule, so the golden images were missing in CI. The ignore file now explicitly un-ignores `tests/data`, and `results/ci_run.json` keeps both runs.
 
 ### Monitoring and drift
 

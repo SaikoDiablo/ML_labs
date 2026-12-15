@@ -1,0 +1,18 @@
+{
+  "workflow": "Individual project CI",
+  "runs": [
+    {
+      "run_id": 49632607309,
+      "commit": "15dd82d",
+      "conclusion": "success",
+      "url": "https://github.com/SaikoDiablo/ML_labs/actions/runs/49632607309"
+    },
+    {
+      "run_id": 49632166232,
+      "commit": "83ddb80",
+      "conclusion": "failure",
+      "url": "https://github.com/SaikoDiablo/ML_labs/actions/runs/49632166232",
+      "note": "tests/data was ignored by the dataset rule, so the golden set was missing in CI"
+    }
+  ]
+}
