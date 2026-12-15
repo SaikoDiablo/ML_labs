@@ -1,0 +1,20 @@
+[
+  {
+    "run_id": 49622007479,
+    "workflow": "Lab 10 CI",
+    "branch": "ci-failure-demo",
+    "commit": "527e1b4",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/SaikoDiablo/ML_labs/actions/runs/49622007479"
+  },
+  {
+    "run_id": 49621706851,
+    "workflow": "Lab 10 CI",
+    "branch": "main",
+    "commit": "8ee5296",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/SaikoDiablo/ML_labs/actions/runs/49621706851"
+  }
+]

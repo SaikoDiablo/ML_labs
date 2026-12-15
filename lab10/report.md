@@ -61,12 +61,14 @@ Lab 9 offline single-sample p50 was about 4-5.6 ms. Online p50 at concurrency 1 
 
 Workflow: `.github/workflows/lab10-ci.yml` in the repository root (GitHub only picks up workflows from the repo root; a standalone copy also sits in `lab10/.github/workflows/ci.yml`). It installs CPU-only PyTorch and the requirements, then runs `pytest -q` on every push/pull request that touches `lab10/`.
 
-| Run | Result | Evidence |
-|---|---|---|
-| Passing run | 17 passed, exit code 0 | `results/ci_pass.txt` |
-| Deliberately failing run | 1 failed (`assert 1 + 1 == 3`), exit code 1 | `results/ci_fail.txt` |
+| Run | Trigger | Result | Evidence |
+|---|---|---|---|
+| Passing run (GitHub Actions) | push to `main`, commit `8ee5296` | success | run 49621706851, `results/ci_runs.json` |
+| Failing run (GitHub Actions) | temporary branch `ci-failure-demo` with one failing test | failure | run 49622007479, `results/ci_runs.json` |
+| Passing run (local) | `pytest -q` | 17 passed, exit code 0 | `results/ci_pass.txt` |
+| Failing run (local) | `pytest -q` on a temporary failing test | 1 failed, exit code 1 | `results/ci_fail.txt` |
 
-The failing test was temporary and removed after capturing the log.
+The failing test was pushed on a throwaway branch, the red run was recorded, and the branch was deleted afterwards, so `main` stays green.
 
 ### Task 6 - Monitoring and drift
 
