@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "case": "baseline",
+    "drift": {
+      "timestamp": 1797360632.725314,
+      "n_recent": 200,
+      "ks_stat": 0.074,
+      "ks_p_value": 0.3109491049174541,
+      "psi": 0.06438936026073434,
+      "drift": false,
+      "reasons": []
+    },
+    "retraining_policy": {
+      "retrain": false,
+      "consecutive_drift_alerts": 0,
+      "reasons": []
+    }
+  },
+  "shifted": {
+    "case": "shifted_plus_0.60",
+    "drift": {
+      "timestamp": 1797360632.7591448,
+      "n_recent": 200,
+      "ks_stat": 0.579,
+      "ks_p_value": 1.0313349147024372e-52,
+      "psi": 6.11549263808556,
+      "drift": true,
+      "reasons": [
+        "KS p-value 1.031e-52 < 0.01",
+        "PSI 6.115 > 0.2"
+      ]
+    },
+    "retraining_policy": {
+      "retrain": false,
+      "consecutive_drift_alerts": 0,
+      "reasons": []
+    }
+  },
+  "three_consecutive_alerts_policy": {
+    "retrain": true,
+    "consecutive_drift_alerts": 3,
+    "reasons": [
+      "3 consecutive drift alerts"
+    ]
+  },
+  "requests_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\logs\\requests.jsonl",
+  "alerts_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\logs\\alerts.jsonl"
+}

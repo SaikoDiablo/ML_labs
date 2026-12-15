@@ -1,0 +1,24 @@
+{
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\models\\final_model.pth",
+    "classes": 10
+  },
+  "drift": {
+    "timestamp": 1797361077.2849526,
+    "n_recent": 200,
+    "ks_stat": 0.072,
+    "ks_p_value": 0.34262012357555327,
+    "psi": 0.15028004526682243,
+    "drift": false,
+    "reasons": [],
+    "requests_checked": 200
+  },
+  "retraining_policy": {
+    "retrain": false,
+    "consecutive_drift_alerts": 1,
+    "reasons": [],
+    "alerts_in_log": 1
+  }
+}
