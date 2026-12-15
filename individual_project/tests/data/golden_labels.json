@@ -1,0 +1,1526 @@
+{
+  "seed": 42,
+  "source": "results/split.json test split",
+  "images": [
+    {
+      "file": "cardboard_000.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_001.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_002.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_003.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_004.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_005.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_006.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_007.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_008.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_009.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_010.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_011.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_012.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_013.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_014.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_015.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_016.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_017.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_018.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_019.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_020.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_021.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_022.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_023.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_024.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_025.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_026.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_027.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_028.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_029.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_030.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_031.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_032.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_033.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_034.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_035.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_036.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_037.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_038.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_039.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_040.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_041.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_042.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_043.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_044.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_045.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_046.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_047.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_048.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_049.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_050.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_051.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_052.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_053.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_054.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_055.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_056.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_057.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_058.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "cardboard_059.jpg",
+      "label": "cardboard"
+    },
+    {
+      "file": "glass_000.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_001.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_002.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_003.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_004.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_005.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_006.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_007.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_008.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_009.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_010.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_011.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_012.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_013.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_014.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_015.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_016.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_017.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_018.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_019.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_020.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_021.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_022.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_023.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_024.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_025.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_026.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_027.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_028.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_029.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_030.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_031.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_032.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_033.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_034.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_035.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_036.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_037.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_038.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_039.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_040.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_041.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_042.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_043.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_044.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_045.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_046.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_047.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_048.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_049.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_050.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_051.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_052.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_053.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_054.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_055.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_056.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_057.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_058.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_059.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_060.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_061.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_062.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_063.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_064.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_065.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_066.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_067.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_068.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_069.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_070.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_071.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_072.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_073.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_074.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "glass_075.jpg",
+      "label": "glass"
+    },
+    {
+      "file": "metal_000.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_001.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_002.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_003.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_004.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_005.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_006.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_007.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_008.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_009.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_010.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_011.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_012.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_013.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_014.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_015.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_016.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_017.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_018.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_019.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_020.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_021.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_022.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_023.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_024.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_025.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_026.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_027.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_028.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_029.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_030.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_031.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_032.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_033.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_034.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_035.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_036.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_037.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_038.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_039.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_040.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_041.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_042.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_043.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_044.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_045.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_046.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_047.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_048.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_049.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_050.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_051.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_052.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_053.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_054.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_055.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_056.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_057.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_058.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_059.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_060.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "metal_061.jpg",
+      "label": "metal"
+    },
+    {
+      "file": "paper_000.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_001.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_002.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_003.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_004.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_005.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_006.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_007.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_008.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_009.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_010.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_011.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_012.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_013.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_014.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_015.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_016.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_017.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_018.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_019.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_020.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_021.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_022.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_023.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_024.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_025.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_026.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_027.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_028.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_029.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_030.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_031.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_032.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_033.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_034.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_035.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_036.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_037.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_038.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_039.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_040.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_041.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_042.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_043.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_044.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_045.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_046.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_047.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_048.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_049.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_050.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_051.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_052.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_053.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_054.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_055.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_056.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_057.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_058.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_059.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_060.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_061.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_062.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_063.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_064.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_065.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_066.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_067.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_068.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_069.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_070.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_071.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_072.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_073.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_074.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_075.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_076.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_077.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_078.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_079.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_080.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_081.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_082.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_083.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_084.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_085.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_086.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_087.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "paper_088.jpg",
+      "label": "paper"
+    },
+    {
+      "file": "plastic_000.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_001.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_002.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_003.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_004.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_005.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_006.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_007.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_008.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_009.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_010.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_011.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_012.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_013.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_014.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_015.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_016.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_017.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_018.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_019.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_020.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_021.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_022.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_023.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_024.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_025.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_026.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_027.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_028.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_029.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_030.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_031.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_032.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_033.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_034.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_035.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_036.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_037.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_038.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_039.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_040.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_041.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_042.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_043.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_044.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_045.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_046.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_047.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_048.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_049.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_050.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_051.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_052.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_053.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_054.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_055.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_056.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_057.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_058.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_059.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_060.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_061.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_062.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_063.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_064.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_065.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_066.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_067.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_068.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_069.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_070.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_071.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "plastic_072.jpg",
+      "label": "plastic"
+    },
+    {
+      "file": "trash_000.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_001.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_002.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_003.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_004.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_005.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_006.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_007.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_008.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_009.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_010.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_011.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_012.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_013.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_014.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_015.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_016.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_017.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_018.jpg",
+      "label": "trash"
+    },
+    {
+      "file": "trash_019.jpg",
+      "label": "trash"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # Data / caches
 data/
 datasets/
+!tests/data/
+!tests/data/**
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
