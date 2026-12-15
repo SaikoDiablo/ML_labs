@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 HOST = "http://127.0.0.1:8000"
 CONCURRENCY = [1, 10, 50, 100]
@@ -51,7 +51,7 @@ def main():
             prefix = RESULTS / f"locust_c{c}"
             print(f"\nRunning Locust with {c} users for {DURATION} ...")
             cmd = [
-                sys.executable, "-m", "locust", "-f", str(ROOT / "locustfile.py"),
+                sys.executable, "-m", "locust", "-f", str(ROOT / "src" / "locustfile.py"),
                 "--headless", "-u", str(c), "-r", str(c), "-t", DURATION,
                 "--host", HOST, "--csv", str(prefix), "--only-summary", "--loglevel", "ERROR",
             ]

@@ -2,6 +2,6 @@
   "num_images": 1000,
   "accuracy": 0.931,
   "threshold": 0.9057,
-  "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\models\\final_model.pth",
+  "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\ML_labs\\lab10\\results\\final_model.pth",
   "passed": true
 }

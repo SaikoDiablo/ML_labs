@@ -2,7 +2,7 @@
   "baseline": {
     "case": "baseline",
     "drift": {
-      "timestamp": 1797360632.725314,
+      "timestamp": 1797365294.9521036,
       "n_recent": 200,
       "ks_stat": 0.074,
       "ks_p_value": 0.3109491049174541,
@@ -19,7 +19,7 @@
   "shifted": {
     "case": "shifted_plus_0.60",
     "drift": {
-      "timestamp": 1797360632.7591448,
+      "timestamp": 1797365294.9679234,
       "n_recent": 200,
       "ks_stat": 0.579,
       "ks_p_value": 1.0313349147024372e-52,
@@ -43,6 +43,6 @@
       "3 consecutive drift alerts"
     ]
   },
-  "requests_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\logs\\requests.jsonl",
-  "alerts_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\logs\\alerts.jsonl"
+  "requests_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\results\\logs\\requests.jsonl",
+  "alerts_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\results\\logs\\alerts.jsonl"
 }

@@ -7,7 +7,7 @@ import torch
 from src.app import DEFAULT_MODEL_PATH, load_model
 
 THRESHOLD = 0.9057  # Lab 8 baseline accuracy 92.57% minus 0.02
-RESULTS = Path(__file__).resolve().parents[1] / "results"
+RESULTS = Path(__file__).resolve().parents[2] / "results"
 
 
 def test_accuracy_on_fixed_1000_test_images(test_images):

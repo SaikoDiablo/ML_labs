@@ -308,7 +308,7 @@ def study_accumulation(cfg, device):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("task", choices=["profile", "workers", "batch", "schedules", "accum"])
-    parser.add_argument("--config", default="config.yaml")
+    parser.add_argument("--config", default=str(Path(__file__).resolve().parent / "config.yaml"))
     args = parser.parse_args()
     base = Path(args.config).resolve().parent
     cfg = ensure_paths(load_config(args.config), base)

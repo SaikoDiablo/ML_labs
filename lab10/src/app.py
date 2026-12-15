@@ -27,7 +27,7 @@ CLASSES = [
 ]
 
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "lab8" / "results" / "baseline_fp32.pth"
-LOCAL_MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "final_model.pth"
+LOCAL_MODEL_PATH = Path(__file__).resolve().parents[1] / "results" / "final_model.pth"
 if LOCAL_MODEL_PATH.exists():
     DEFAULT_MODEL_PATH = LOCAL_MODEL_PATH
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", str(DEFAULT_MODEL_PATH)))

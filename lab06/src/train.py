@@ -257,7 +257,7 @@ def train(cfg, device=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="config.yaml", help="Path to YAML config")
+    parser.add_argument("--config", default=str(Path(__file__).resolve().parent / "config.yaml"), help="Path to YAML config")
     args = parser.parse_args()
     cfg = load_config(args.config)
     base = Path(args.config).resolve().parent

@@ -52,19 +52,19 @@ Selected tensor: `features.0.weight`
 
 Accuracy vs latency
 
-![alt text](image.png)
+![alt text](results/image.png)
 
 Accuracy vs size
 
-![alt text](image-1.png)
+![alt text](results/image-1.png)
 
 ### Hand Calculations (Task 1)
 
 Upload your paper hand-calculation image to `results/` and reference it here, for example:
 
-![alt text](image-2.png)
+![alt text](results/image-2.png)
 
-![alt text](image-3.png)
+![alt text](results/image-3.png)
 
 ### Deployment decisions
 - **Cloud:** `pruned_plus_dynamic_quant` or `baseline_fp32` — best accuracy (93.22% / 92.57%) when compute resources are available; cloud can absorb larger latency/size.

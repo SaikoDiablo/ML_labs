@@ -2,15 +2,15 @@
   "health": {
     "status": "ok",
     "model_loaded": true,
-    "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\models\\final_model.pth",
+    "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab10\\results\\final_model.pth",
     "classes": 10
   },
   "drift": {
-    "timestamp": 1797361077.2849526,
+    "timestamp": 1797365395.6578898,
     "n_recent": 200,
-    "ks_stat": 0.072,
-    "ks_p_value": 0.34262012357555327,
-    "psi": 0.15028004526682243,
+    "ks_stat": 0.095,
+    "ks_p_value": 0.09456402250703934,
+    "psi": 0.11860356070417669,
     "drift": false,
     "reasons": [],
     "requests_checked": 200

@@ -58,11 +58,11 @@ Python was used in a local environment with PyTorch, Torchvision, NumPy, and Mat
 ### Trade-off Plots
 
 Accuracy vs sparsity (magnitude pruning)
-![alt text](image.png)
+![alt text](results/image.png)
 
 Accuracy vs sparsity (structured pruning)
 
-![alt text](image-1.png)
+![alt text](results/image-1.png)
 
 ### Latency and storage note (Task 3)
 Dense on-disk size remained essentially constant (~14,002.8 KB) across unstructured pruning because tensor shapes/layout did not change. Sparse-format storage was worse at low/medium sparsity due to index overhead (25%: 57,766.2 KB global; 50%: 39,612.7 KB global) but became beneficial at high sparsity (90%: 8,572.7 KB; 95%: 4,397.8 KB). Batch-1 latency did not improve meaningfully on CPU (global 2.651–3.702 ms vs 2.564 ms baseline), confirming that unstructured zeros are still processed by dense kernels without specialized sparse support.

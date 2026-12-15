@@ -8,7 +8,7 @@ import numpy as np
 from scipy.stats import ks_2samp
 
 REFERENCE_PATH = Path(__file__).resolve().parents[1] / "results" / "reference_stats.json"
-LOGS_DIR = Path(__file__).resolve().parents[1] / "logs"
+LOGS_DIR = Path(__file__).resolve().parents[1] / "results" / "logs"
 REQUESTS_LOG = LOGS_DIR / "requests.jsonl"
 ALERTS_LOG = LOGS_DIR / "alerts.jsonl"
 

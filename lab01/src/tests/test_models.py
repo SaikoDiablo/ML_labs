@@ -9,7 +9,7 @@ from sklearn.datasets import load_breast_cancer
 
 # Find the saved models in the results folder.
 ROOT_DIR = Path(__file__).resolve().parents[2]
-RESULTS_DIR = ROOT_DIR / "lab01" / "results"
+RESULTS_DIR = ROOT_DIR / "results"
 
 MODEL_PATHS = [
     RESULTS_DIR / "logistic_regression.joblib",

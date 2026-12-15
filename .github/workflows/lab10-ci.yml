@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: lab10/requirements.txt
+          cache-dependency-path: lab10/src/requirements.txt
 
       - name: Install PyTorch (CPU)
         run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r src/requirements.txt
 
       - name: Run tests
-        run: pytest -q
+        run: pytest -q src/tests

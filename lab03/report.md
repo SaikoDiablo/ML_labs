@@ -30,12 +30,12 @@ I counted parameters with `torchinfo.summary`, hand-calculated representative la
 
 ### Trade-off Plots
 
-![alt text](image.png)
+![alt text](results/image.png)
 ### Hand Calculations
 
-![alt text](image-1.png)
+![alt text](results/image-1.png)
 
-![alt text](image-2.png)
+![alt text](results/image-2.png)
 
 ## 4. Three conclusions
 1. **Hand-calculated and profiled FLOPs differ because of profiler coverage.** The gap between my manual FLOP estimates and THOP’s reported values is mainly explained by how profilers account for operations. In particular, THOP may not fully capture all Transformer-related operations in the same way as the manual attention formulas, so the reported FLOPs can miss parts of the self-attention computation while still counting linear projections.
