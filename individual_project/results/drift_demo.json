@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "timestamp": 1797363941.671396,
+    "n_recent": 200,
+    "ks_stat": 0.10333333333333333,
+    "ks_p_value": 0.1469143786743388,
+    "psi": 0.053915090011347686,
+    "drift": false,
+    "reasons": []
+  },
+  "brightened": {
+    "timestamp": 1797363943.9733033,
+    "n_recent": 200,
+    "ks_stat": 0.9133333333333333,
+    "ks_p_value": 4.388377819102186e-108,
+    "psi": 12.50927372591173,
+    "drift": true,
+    "reasons": [
+      "KS p-value 4.388e-108 < 0.01",
+      "PSI 12.509 > 0.2"
+    ]
+  },
+  "three_consecutive_alerts_policy": {
+    "retrain": true,
+    "consecutive_drift_alerts": 3,
+    "reasons": [
+      "3 consecutive drift alerts"
+    ]
+  },
+  "requests_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\trashnet-project\\logs\\requests.jsonl",
+  "alerts_log": "C:\\university\\3rd year\\5th semester\\Machine Learning\\trashnet-project\\logs\\alerts.jsonl"
+}

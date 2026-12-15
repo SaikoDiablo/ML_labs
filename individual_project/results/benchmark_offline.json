@@ -1,0 +1,12 @@
+{
+  "runs": 100,
+  "warmup": 10,
+  "batch_size": 1,
+  "p50_ms": 27.69685000021127,
+  "p95_ms": 35.80560000045807,
+  "p99_ms": 50.78129999947123,
+  "mean_ms": 28.169523999995363,
+  "throughput_samples_per_s": 35.49935739063836,
+  "model_size_mb": 6.231781,
+  "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\trashnet-project\\models\\baseline_mobilenetv3_small.pth"
+}

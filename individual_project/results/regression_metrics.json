@@ -1,0 +1,7 @@
+{
+  "num_images": 380,
+  "accuracy": 0.8578947368421053,
+  "threshold": 0.8379,
+  "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\ML_labs\\individual_project\\models\\baseline_mobilenetv3_small.pth",
+  "passed": true
+}

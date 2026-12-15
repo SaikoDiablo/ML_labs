@@ -1,12 +1,23 @@
-# TrashNet Waste Classification - Individual Project Baseline
+# TrashNet Waste Classification - Individual Project
 
-Baseline for the individual project: classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`).
+Classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`). This repo now contains the baseline model and the deployed prototype milestone.
 
 ## Project goal
 - **Task:** Image classification for recyclable waste sorting.
 - **Primary metric:** Top-1 test accuracy (target >= 85%).
 - **Secondary metric:** Macro F1-score.
 - **Deployment constraints (project target):** `<= 50 ms` batch-1 inference, `<= 5 MB` model size after optimization.
+
+## Structure
+
+```
+src/          data pipeline, training, evaluation, FastAPI service, preprocessing, monitoring
+tests/        pytest suite + fixed 380-image test set (tests/data/golden)
+scripts/      reference stats, drift demo, load test, offline benchmark, endpoint snapshot
+models/       baseline_mobilenetv3_small.pth (final artifact for the prototype)
+results/      metrics, split, load test, drift demo, benchmark, regression metrics
+logs/         requests.jsonl, alerts.jsonl (monitoring evidence)
+```
 
 ## Setup
 
@@ -18,7 +29,7 @@ pip install -r requirements.txt
 
 ## 1) Data pipeline
 
-Downloads TrashNet and creates a reproducible stratified 70/15/15 split.
+Downloads/prepares TrashNet (or uses an existing local copy) and creates a reproducible stratified 70/15/15 split.
 
 ```powershell
 python src/data_pipeline.py --data-dir data --output-dir results
@@ -29,7 +40,7 @@ Outputs:
 - `results/data_summary.json` - validation/ingestion summary
 - `data/trashnet/` - prepared dataset (ignored by git)
 
-The pipeline uses `seed=42`, checks for readable images, and keeps the test split untouched by training-time fitting.
+The pipeline uses `seed=42`, checks for readable/valid images, and keeps the test split untouched by training-time fitting.
 
 ## 2) Train baseline
 
@@ -52,6 +63,77 @@ python src/eval.py --data-dir data --split-file results/split.json --model-path 
 ```
 
 Outputs:
-- `results/metrics.json` 
+- `results/metrics.json`
 - `results/confusion_matrix.png`
 
+Baseline result: **test accuracy 0.8579**, macro F1 **0.8426**, test loss 0.5103 (380 test images).
+
+## 4) Deployed prototype (Lab 10 milestone)
+
+The trained MobileNetV3-Small is served by a FastAPI app that loads the checkpoint once at startup.
+
+```powershell
+python scripts/build_reference.py
+uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+Endpoints:
+
+| Endpoint | Method | Behavior |
+|---|---|---|
+| `/health` | GET | status, model_loaded, model_version, image_size, classes |
+| `/predict` | POST | `{"image_base64": "<jpeg/png>"}` -> label, class_id, confidence, 6 probabilities |
+| `/monitor/drift` | GET | KS test + PSI against the training reference |
+| `/monitor/retraining-policy` | GET | retraining decision from the alert log |
+
+Invalid payloads (bad base64, non-image bytes, images under 32 px, payloads over 5 MB) return HTTP 400 with a clear message.
+
+### Tests
+
+```powershell
+python -m pytest -q
+```
+
+19 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the project accuracy minus 0.02 (`0.8379`); the current model scores `0.8579`.
+
+### Load test and offline benchmark
+
+```powershell
+python scripts/benchmark_offline.py
+python scripts/run_load_test.py
+```
+
+`results/benchmark_offline.json` and `results/load_test.csv` hold the numbers; `deployment_report.md` compares them.
+
+### Drift demo and monitoring
+
+```powershell
+python scripts/simulate_drift.py
+python scripts/monitor_snapshot.py
+```
+
+Logs go to `logs/requests.jsonl` and `logs/alerts.jsonl`; alerts fire when the KS p-value is below 0.01 or PSI is above 0.2. The retraining policy triggers after 3 consecutive drift alerts or an accuracy drop above 5%.
+
+### CI
+
+`.github/workflows/ci.yml` installs CPU-only PyTorch and the requirements, then runs `pytest -q`. In the `ML_labs` monorepo the workflow that GitHub runs is `.github/workflows/project-ci.yml` at the repository root.
+
+## Milestone checklist
+
+- [x] Data pipeline code (`src/data_pipeline.py`)
+- [x] Baseline training/eval code (`src/train_baseline.py`, `src/eval.py`)
+- [x] Trained baseline model committed (`models/baseline_mobilenetv3_small.pth`)
+- [x] `results/metrics.json` with real test results
+- [x] FastAPI service with model loaded once (`src/api.py`)
+- [x] pytest suite incl. regression test (`tests/`)
+- [x] Locust load test at concurrency `[1, 10, 50, 100]` (`scripts/run_load_test.py`)
+- [x] GitHub Actions CI (`.github/workflows/ci.yml`)
+- [x] Request logging, drift detection, alerting, retraining policy (`src/monitoring.py`)
+- [x] Deployed prototype write-up (`deployment_report.md`)
+
+## Notes
+
+- Raw dataset is excluded by `.gitignore`.
+- The TrashNet source commonly used is https://github.com/garythung/trashnet. Verify dataset license/terms before redistribution.
+- Model size is 6.23 MB, so INT8 quantization is still needed to reach the 5 MB target.
+- Planned next step: post-training quantization and a latency re-check, then a retrain/fine-tune on a wider photo set.

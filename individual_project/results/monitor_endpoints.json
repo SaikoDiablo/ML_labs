@@ -1,0 +1,33 @@
+{
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\trashnet-project\\models\\baseline_mobilenetv3_small.pth",
+    "model_version": "mobilenetv3-small-fp32",
+    "image_size": 224,
+    "classes": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic",
+      "trash"
+    ]
+  },
+  "drift": {
+    "timestamp": 1797364071.3128734,
+    "n_recent": 200,
+    "ks_stat": 0.09,
+    "ks_p_value": 0.2740590678125853,
+    "psi": 0.09647555519764454,
+    "drift": false,
+    "reasons": [],
+    "requests_checked": 200
+  },
+  "retraining_policy": {
+    "retrain": false,
+    "consecutive_drift_alerts": 1,
+    "reasons": [],
+    "alerts_in_log": 1
+  }
+}
