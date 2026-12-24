@@ -1,0 +1,29 @@
+{
+  "description": "Fine-tune TrashNet MobileNetV3-Small from the baseline with Gaussian-noise augmentation to fix noise sensitivity",
+  "config": {
+    "epochs": 1,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "noise_prob": 0.6,
+    "noise_max": 0.15,
+    "brightness_jitter": 0.0,
+    "seed": 42,
+    "output_model": "project_hardened_model.pth"
+  },
+  "best_epoch": 1,
+  "best_val_score": 0.8525065963060685,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.22050102055072784,
+      "train_acc": 0.9242081447963801,
+      "val_clean": 0.8944591029023746,
+      "val_noise_0.05": 0.8548812664907651,
+      "val_noise_0.1": 0.7941952506596306,
+      "val_noise_0.2": 0.6121372031662269,
+      "selection_score": 0.8525065963060685,
+      "seconds": 187.3
+    }
+  ],
+  "model_path": "C:\\university\\3rd year\\5th semester\\Machine Learning\\lab11\\results\\project_hardened_model.pth"
+}

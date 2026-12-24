@@ -1,0 +1,223 @@
+{
+  "dataset": "Adult (OpenML name=adult, version=2, 48842 rows)",
+  "seed": 42,
+  "split": {
+    "train": 29305,
+    "validation": 9768,
+    "test": 9769
+  },
+  "model": "LogisticRegression(C=1.0, max_iter=2000) with one-hot categorical and standardized numeric features",
+  "features": {
+    "numeric": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "native-country"
+    ],
+    "sensitive_evaluation_only": [
+      "sex",
+      "race"
+    ]
+  },
+  "positive_label": "income > 50K",
+  "baseline": {
+    "overall_accuracy": 0.8575084450813799,
+    "sex": {
+      "groups": [
+        {
+          "group": "Female",
+          "n": 3206,
+          "positives": 373,
+          "accuracy": 0.9329382407985028,
+          "positive_rate": 0.07797878976918278,
+          "tpr": 0.546916890080429,
+          "fpr": 0.016237204376985528
+        },
+        {
+          "group": "Male",
+          "n": 6563,
+          "positives": 1965,
+          "accuracy": 0.8206612829498705,
+          "positive_rate": 0.24622885875361877,
+          "tpr": 0.611704834605598,
+          "fpr": 0.0900391474554154
+        }
+      ],
+      "demographic_parity_difference": 0.168250068984436,
+      "tpr_difference": 0.064787944525169,
+      "fpr_difference": 0.07380194307842987,
+      "equalized_odds_difference": 0.07380194307842987
+    },
+    "race": {
+      "groups": [
+        {
+          "group": "Amer-Indian-Eskimo",
+          "n": 97,
+          "positives": 14,
+          "accuracy": 0.9278350515463918,
+          "positive_rate": 0.1134020618556701,
+          "tpr": 0.6428571428571429,
+          "fpr": 0.024096385542168676
+        },
+        {
+          "group": "Asian-Pac-Islander",
+          "n": 292,
+          "positives": 78,
+          "accuracy": 0.8424657534246576,
+          "positive_rate": 0.2328767123287671,
+          "tpr": 0.6410256410256411,
+          "fpr": 0.08411214953271028
+        },
+        {
+          "group": "Black",
+          "n": 972,
+          "positives": 120,
+          "accuracy": 0.9218106995884774,
+          "positive_rate": 0.09670781893004116,
+          "tpr": 0.575,
+          "fpr": 0.029342723004694836
+        },
+        {
+          "group": "Other",
+          "n": 84,
+          "positives": 9,
+          "accuracy": 0.9285714285714286,
+          "positive_rate": 0.05952380952380952,
+          "tpr": 0.4444444444444444,
+          "fpr": 0.013333333333333334
+        },
+        {
+          "group": "White",
+          "n": 8324,
+          "positives": 2117,
+          "accuracy": 0.8489908697741471,
+          "positive_rate": 0.2027871215761653,
+          "tpr": 0.6017949929145017,
+          "fpr": 0.0666988883518608
+        }
+      ],
+      "demographic_parity_difference": 0.17335290280495758,
+      "tpr_difference": 0.19841269841269848,
+      "fpr_difference": 0.07077881619937694,
+      "equalized_odds_difference": 0.19841269841269848
+    }
+  },
+  "mitigation": {
+    "name": "per-group thresholds (race)",
+    "target": "match overall validation positive rate",
+    "validation_positive_rate": 0.19441031941031942,
+    "thresholds": {
+      "race": {
+        "Amer-Indian-Eskimo": 0.30999999999999994,
+        "Asian-Pac-Islander": 0.58,
+        "Black": 0.295,
+        "Other": 0.26499999999999996,
+        "White": 0.5199999999999999
+      }
+    },
+    "test": {
+      "overall_accuracy": 0.8521854846964889,
+      "sex": {
+        "groups": [
+          {
+            "group": "Female",
+            "n": 3206,
+            "positives": 373,
+            "accuracy": 0.9295071740486588,
+            "positive_rate": 0.08203368683718029,
+            "tpr": 0.5495978552278821,
+            "fpr": 0.020472996823155665
+          },
+          {
+            "group": "Male",
+            "n": 6563,
+            "positives": 1965,
+            "accuracy": 0.8144141398750572,
+            "positive_rate": 0.2433338412311443,
+            "tpr": 0.5964376590330789,
+            "fpr": 0.09243149195302305
+          }
+        ],
+        "demographic_parity_difference": 0.161300154393964,
+        "tpr_difference": 0.04683980380519681,
+        "fpr_difference": 0.07195849512986739,
+        "equalized_odds_difference": 0.07195849512986739
+      },
+      "race": {
+        "groups": [
+          {
+            "group": "Amer-Indian-Eskimo",
+            "n": 97,
+            "positives": 14,
+            "accuracy": 0.8865979381443299,
+            "positive_rate": 0.1958762886597938,
+            "tpr": 0.7857142857142857,
+            "fpr": 0.0963855421686747
+          },
+          {
+            "group": "Asian-Pac-Islander",
+            "n": 292,
+            "positives": 78,
+            "accuracy": 0.8013698630136986,
+            "positive_rate": 0.1780821917808219,
+            "tpr": 0.46153846153846156,
+            "fpr": 0.07476635514018691
+          },
+          {
+            "group": "Black",
+            "n": 972,
+            "positives": 120,
+            "accuracy": 0.904320987654321,
+            "positive_rate": 0.15946502057613168,
+            "tpr": 0.7583333333333333,
+            "fpr": 0.07511737089201878
+          },
+          {
+            "group": "Other",
+            "n": 84,
+            "positives": 9,
+            "accuracy": 0.9285714285714286,
+            "positive_rate": 0.13095238095238096,
+            "tpr": 0.7777777777777778,
+            "fpr": 0.05333333333333334
+          },
+          {
+            "group": "White",
+            "n": 8324,
+            "positives": 2117,
+            "accuracy": 0.8467083133109082,
+            "positive_rate": 0.19497837578087457,
+            "tpr": 0.5819555975436939,
+            "fpr": 0.0629933945545352
+          }
+        ],
+        "demographic_parity_difference": 0.06492390770741285,
+        "tpr_difference": 0.32417582417582413,
+        "fpr_difference": 0.04305220883534137,
+        "equalized_odds_difference": 0.32417582417582413
+      }
+    },
+    "tradeoff": {
+      "accuracy_change_pp": -0.5322960384890996,
+      "race_demographic_parity_change": -0.10842899509754472,
+      "race_equalized_odds_change": 0.12576312576312565
+    }
+  },
+  "definitions": {
+    "positive_rate": "P(predicted > 50K | group)",
+    "tpr": "P(predicted > 50K | actual > 50K, group)",
+    "fpr": "P(predicted > 50K | actual <= 50K, group)",
+    "demographic_parity_difference": "max positive_rate - min positive_rate over groups",
+    "equalized_odds_difference": "max(max TPR - min TPR, max FPR - min FPR) over groups"
+  }
+}

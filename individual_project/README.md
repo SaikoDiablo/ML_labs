@@ -1,6 +1,6 @@
 # TrashNet Waste Classification - Individual Project
 
-Classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`). This repo now contains the baseline model and the deployed prototype milestone.
+Classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`). This repo contains the baseline model, the deployed prototype milestone, and the Lab 11 noise-hardened model that is now the default service artifact.
 
 ## Project goal
 - **Task:** Image classification for recyclable waste sorting.
@@ -14,7 +14,7 @@ Classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass
 src/          data pipeline, training, evaluation, FastAPI service, preprocessing, monitoring
 tests/        pytest suite + fixed 380-image test set (tests/data/golden)
 scripts/      reference stats, drift demo, load test, offline benchmark, endpoint snapshot
-models/       baseline_mobilenetv3_small.pth (final artifact for the prototype)
+models/       baseline_mobilenetv3_small.pth, hardened_mobilenetv3_small.pth (deployed artifact)
 results/      metrics, split, load test, drift demo, benchmark, regression metrics
 logs/         requests.jsonl, alerts.jsonl (monitoring evidence)
 ```
@@ -68,6 +68,10 @@ Outputs:
 
 Baseline result: **test accuracy 0.8579**, macro F1 **0.8426**, test loss 0.5103 (380 test images).
 
+### Lab 11 hardening (noise robustness)
+
+Corruption testing found Gaussian noise was the most serious weakness: the baseline fell from 0.8579 clean to 0.6079 at `sigma=0.05` and 0.3711 at `sigma=0.10`. Fine-tuning the baseline for 1 epoch with Gaussian-noise augmentation (`sigma ~ Uniform(0, 0.15)` for 60% of samples) produced `models/hardened_mobilenetv3_small.pth`, now the default model in `src/api.py`. Hardened test results: clean accuracy **0.8789**, macro F1 **0.8705**; noise `sigma=0.10` **0.8237**; noise `sigma=0.20` **0.6868** (baseline 0.2421); `trash` recall 0.60 -> 0.75. Full notes: `../lab11/results/project_hardening_notes.md`, summary `results/hardening_summary.json`, plot `results/hardening_corruption.png`.
+
 ## 4) Deployed prototype (Lab 10 milestone)
 
 The trained MobileNetV3-Small is served by a FastAPI app that loads the checkpoint once at startup.
@@ -94,7 +98,7 @@ Invalid payloads (bad base64, non-image bytes, images under 32 px, payloads over
 python -m pytest -q
 ```
 
-19 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the project accuracy minus 0.02 (`0.8379`); the current model scores `0.8579`.
+19 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the baseline accuracy minus 0.02 (`0.8379`); the current hardened model scores `0.8789`.
 
 ### Load test and offline benchmark
 
@@ -130,6 +134,7 @@ Logs go to `logs/requests.jsonl` and `logs/alerts.jsonl`; alerts fire when the K
 - [x] GitHub Actions CI (`.github/workflows/ci.yml`)
 - [x] Request logging, drift detection, alerting, retraining policy (`src/monitoring.py`)
 - [x] Deployed prototype write-up (`deployment_report.md`)
+- [x] Lab 11 hardening: corruption test, error slices, noise-augmentation fix (`models/hardened_mobilenetv3_small.pth`)
 
 ## Notes
 

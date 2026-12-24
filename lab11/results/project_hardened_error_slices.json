@@ -1,0 +1,458 @@
+{
+  "overall_accuracy": 0.8789473684210526,
+  "n_test": 380,
+  "n_errors": 46,
+  "per_class": {
+    "cardboard": {
+      "support": 60,
+      "recall": 0.9166666666666666,
+      "precision": 0.9322033898305084,
+      "f1": 0.9243697478991597
+    },
+    "glass": {
+      "support": 76,
+      "recall": 0.8289473684210527,
+      "precision": 0.9,
+      "f1": 0.863013698630137
+    },
+    "metal": {
+      "support": 62,
+      "recall": 0.8870967741935484,
+      "precision": 0.8333333333333334,
+      "f1": 0.859375
+    },
+    "paper": {
+      "support": 89,
+      "recall": 0.9662921348314607,
+      "precision": 0.8349514563106796,
+      "f1": 0.8958333333333334
+    },
+    "plastic": {
+      "support": 73,
+      "recall": 0.821917808219178,
+      "precision": 0.9230769230769231,
+      "f1": 0.8695652173913043
+    },
+    "trash": {
+      "support": 20,
+      "recall": 0.75,
+      "precision": 0.8823529411764706,
+      "f1": 0.8108108108108109
+    }
+  },
+  "top_confusions": [
+    {
+      "pair": "plastic->paper",
+      "count": 7
+    },
+    {
+      "pair": "glass->plastic",
+      "count": 5
+    },
+    {
+      "pair": "cardboard->paper",
+      "count": 4
+    },
+    {
+      "pair": "metal->cardboard",
+      "count": 3
+    },
+    {
+      "pair": "plastic->metal",
+      "count": 3
+    },
+    {
+      "pair": "paper->metal",
+      "count": 3
+    },
+    {
+      "pair": "plastic->glass",
+      "count": 3
+    },
+    {
+      "pair": "metal->glass",
+      "count": 3
+    },
+    {
+      "pair": "trash->paper",
+      "count": 3
+    },
+    {
+      "pair": "glass->metal",
+      "count": 3
+    }
+  ],
+  "brightness_slices": [
+    {
+      "slice": "Q1",
+      "brightness_range": [
+        0.3029,
+        0.5942
+      ],
+      "n": 95,
+      "accuracy": 0.9157894736842105,
+      "mean_confidence": 0.9689002633094788
+    },
+    {
+      "slice": "Q2",
+      "brightness_range": [
+        0.5942,
+        0.6565
+      ],
+      "n": 95,
+      "accuracy": 0.8526315789473684,
+      "mean_confidence": 0.9293043613433838
+    },
+    {
+      "slice": "Q3",
+      "brightness_range": [
+        0.6565,
+        0.7006
+      ],
+      "n": 95,
+      "accuracy": 0.8947368421052632,
+      "mean_confidence": 0.9560617804527283
+    },
+    {
+      "slice": "Q4",
+      "brightness_range": [
+        0.7006,
+        0.8583
+      ],
+      "n": 95,
+      "accuracy": 0.8526315789473684,
+      "mean_confidence": 0.9271168112754822
+    }
+  ],
+  "aspect_slices": [
+    {
+      "slice": "landscape",
+      "n": 380,
+      "accuracy": 0.8789473684210526
+    }
+  ],
+  "misclassified": [
+    {
+      "filename": "plastic245.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.9973,
+      "mean_brightness": 0.6487
+    },
+    {
+      "filename": "plastic392.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.9954,
+      "mean_brightness": 0.6635
+    },
+    {
+      "filename": "glass304.jpg",
+      "true_label": "glass",
+      "predicted_label": "paper",
+      "confidence": 0.995,
+      "mean_brightness": 0.7017
+    },
+    {
+      "filename": "cardboard392.jpg",
+      "true_label": "cardboard",
+      "predicted_label": "paper",
+      "confidence": 0.9928,
+      "mean_brightness": 0.6938
+    },
+    {
+      "filename": "cardboard171.jpg",
+      "true_label": "cardboard",
+      "predicted_label": "glass",
+      "confidence": 0.9886,
+      "mean_brightness": 0.8169
+    },
+    {
+      "filename": "cardboard41.jpg",
+      "true_label": "cardboard",
+      "predicted_label": "paper",
+      "confidence": 0.9861,
+      "mean_brightness": 0.5753
+    },
+    {
+      "filename": "plastic355.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.9813,
+      "mean_brightness": 0.6902
+    },
+    {
+      "filename": "plastic455.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.9781,
+      "mean_brightness": 0.7395
+    },
+    {
+      "filename": "paper113.jpg",
+      "true_label": "paper",
+      "predicted_label": "metal",
+      "confidence": 0.9615,
+      "mean_brightness": 0.603
+    },
+    {
+      "filename": "trash104.jpg",
+      "true_label": "trash",
+      "predicted_label": "paper",
+      "confidence": 0.9537,
+      "mean_brightness": 0.6919
+    },
+    {
+      "filename": "cardboard128.jpg",
+      "true_label": "cardboard",
+      "predicted_label": "paper",
+      "confidence": 0.9517,
+      "mean_brightness": 0.4837
+    },
+    {
+      "filename": "glass269.jpg",
+      "true_label": "glass",
+      "predicted_label": "plastic",
+      "confidence": 0.9423,
+      "mean_brightness": 0.7441
+    },
+    {
+      "filename": "trash92.jpg",
+      "true_label": "trash",
+      "predicted_label": "paper",
+      "confidence": 0.9405,
+      "mean_brightness": 0.6717
+    },
+    {
+      "filename": "glass265.jpg",
+      "true_label": "glass",
+      "predicted_label": "plastic",
+      "confidence": 0.9274,
+      "mean_brightness": 0.7861
+    },
+    {
+      "filename": "glass385.jpg",
+      "true_label": "glass",
+      "predicted_label": "metal",
+      "confidence": 0.925,
+      "mean_brightness": 0.6521
+    },
+    {
+      "filename": "trash62.jpg",
+      "true_label": "trash",
+      "predicted_label": "metal",
+      "confidence": 0.8857,
+      "mean_brightness": 0.6448
+    },
+    {
+      "filename": "glass313.jpg",
+      "true_label": "glass",
+      "predicted_label": "metal",
+      "confidence": 0.8766,
+      "mean_brightness": 0.5629
+    },
+    {
+      "filename": "metal379.jpg",
+      "true_label": "metal",
+      "predicted_label": "glass",
+      "confidence": 0.8643,
+      "mean_brightness": 0.6637
+    },
+    {
+      "filename": "glass6.jpg",
+      "true_label": "glass",
+      "predicted_label": "trash",
+      "confidence": 0.8461,
+      "mean_brightness": 0.6448
+    },
+    {
+      "filename": "glass401.jpg",
+      "true_label": "glass",
+      "predicted_label": "cardboard",
+      "confidence": 0.845,
+      "mean_brightness": 0.394
+    },
+    {
+      "filename": "glass461.jpg",
+      "true_label": "glass",
+      "predicted_label": "plastic",
+      "confidence": 0.8035,
+      "mean_brightness": 0.6332
+    },
+    {
+      "filename": "plastic479.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.8027,
+      "mean_brightness": 0.5409
+    },
+    {
+      "filename": "plastic456.jpg",
+      "true_label": "plastic",
+      "predicted_label": "metal",
+      "confidence": 0.8008,
+      "mean_brightness": 0.6
+    },
+    {
+      "filename": "plastic123.jpg",
+      "true_label": "plastic",
+      "predicted_label": "metal",
+      "confidence": 0.7601,
+      "mean_brightness": 0.6425
+    },
+    {
+      "filename": "paper243.jpg",
+      "true_label": "paper",
+      "predicted_label": "metal",
+      "confidence": 0.747,
+      "mean_brightness": 0.7126
+    },
+    {
+      "filename": "metal259.jpg",
+      "true_label": "metal",
+      "predicted_label": "cardboard",
+      "confidence": 0.7421,
+      "mean_brightness": 0.4498
+    },
+    {
+      "filename": "plastic4.jpg",
+      "true_label": "plastic",
+      "predicted_label": "metal",
+      "confidence": 0.7395,
+      "mean_brightness": 0.759
+    },
+    {
+      "filename": "metal93.jpg",
+      "true_label": "metal",
+      "predicted_label": "glass",
+      "confidence": 0.7384,
+      "mean_brightness": 0.6502
+    },
+    {
+      "filename": "glass263.jpg",
+      "true_label": "glass",
+      "predicted_label": "plastic",
+      "confidence": 0.7049,
+      "mean_brightness": 0.7774
+    },
+    {
+      "filename": "paper592.jpg",
+      "true_label": "paper",
+      "predicted_label": "metal",
+      "confidence": 0.6884,
+      "mean_brightness": 0.583
+    },
+    {
+      "filename": "glass55.jpg",
+      "true_label": "glass",
+      "predicted_label": "plastic",
+      "confidence": 0.6741,
+      "mean_brightness": 0.6938
+    },
+    {
+      "filename": "plastic264.jpg",
+      "true_label": "plastic",
+      "predicted_label": "glass",
+      "confidence": 0.6636,
+      "mean_brightness": 0.5773
+    },
+    {
+      "filename": "plastic97.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.6173,
+      "mean_brightness": 0.6492
+    },
+    {
+      "filename": "plastic9.jpg",
+      "true_label": "plastic",
+      "predicted_label": "glass",
+      "confidence": 0.5901,
+      "mean_brightness": 0.7199
+    },
+    {
+      "filename": "plastic199.jpg",
+      "true_label": "plastic",
+      "predicted_label": "glass",
+      "confidence": 0.5796,
+      "mean_brightness": 0.5945
+    },
+    {
+      "filename": "metal399.jpg",
+      "true_label": "metal",
+      "predicted_label": "cardboard",
+      "confidence": 0.5663,
+      "mean_brightness": 0.6999
+    },
+    {
+      "filename": "trash89.jpg",
+      "true_label": "trash",
+      "predicted_label": "paper",
+      "confidence": 0.5386,
+      "mean_brightness": 0.7212
+    },
+    {
+      "filename": "trash85.jpg",
+      "true_label": "trash",
+      "predicted_label": "metal",
+      "confidence": 0.5338,
+      "mean_brightness": 0.654
+    },
+    {
+      "filename": "glass240.jpg",
+      "true_label": "glass",
+      "predicted_label": "trash",
+      "confidence": 0.516,
+      "mean_brightness": 0.7184
+    },
+    {
+      "filename": "glass228.jpg",
+      "true_label": "glass",
+      "predicted_label": "metal",
+      "confidence": 0.5126,
+      "mean_brightness": 0.7184
+    },
+    {
+      "filename": "metal331.jpg",
+      "true_label": "metal",
+      "predicted_label": "cardboard",
+      "confidence": 0.507,
+      "mean_brightness": 0.6085
+    },
+    {
+      "filename": "cardboard99.jpg",
+      "true_label": "cardboard",
+      "predicted_label": "paper",
+      "confidence": 0.5021,
+      "mean_brightness": 0.6885
+    },
+    {
+      "filename": "plastic435.jpg",
+      "true_label": "plastic",
+      "predicted_label": "paper",
+      "confidence": 0.482,
+      "mean_brightness": 0.6358
+    },
+    {
+      "filename": "glass140.jpg",
+      "true_label": "glass",
+      "predicted_label": "paper",
+      "confidence": 0.4702,
+      "mean_brightness": 0.7224
+    },
+    {
+      "filename": "metal362.jpg",
+      "true_label": "metal",
+      "predicted_label": "paper",
+      "confidence": 0.4629,
+      "mean_brightness": 0.6604
+    },
+    {
+      "filename": "metal402.jpg",
+      "true_label": "metal",
+      "predicted_label": "glass",
+      "confidence": 0.4602,
+      "mean_brightness": 0.722
+    }
+  ]
+}

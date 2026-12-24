@@ -1,0 +1,11 @@
+model,epsilon,accuracy,n_test
+baseline,0.0,0.933,2000
+baseline,0.01,0.8085,2000
+baseline,0.02,0.675,2000
+baseline,0.05,0.4355,2000
+baseline,0.1,0.2235,2000
+adversarial,0.0,0.926,2000
+adversarial,0.01,0.8885,2000
+adversarial,0.02,0.8385,2000
+adversarial,0.05,0.6805,2000
+adversarial,0.1,0.4385,2000

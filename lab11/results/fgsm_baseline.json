@@ -1,0 +1,45 @@
+{
+  "model": "Lab 8 baseline FP32 (OversizedCNN)",
+  "seed": 42,
+  "test_images": 2000,
+  "eval_note": "first N Fashion-MNIST test images (CPU budget), same subset for baseline and adversarial model",
+  "epsilons": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "rows": [
+    {
+      "model": "baseline",
+      "epsilon": 0.0,
+      "accuracy": 0.933,
+      "n_test": 2000
+    },
+    {
+      "model": "baseline",
+      "epsilon": 0.01,
+      "accuracy": 0.8085,
+      "n_test": 2000
+    },
+    {
+      "model": "baseline",
+      "epsilon": 0.02,
+      "accuracy": 0.675,
+      "n_test": 2000
+    },
+    {
+      "model": "baseline",
+      "epsilon": 0.05,
+      "accuracy": 0.4355,
+      "n_test": 2000
+    },
+    {
+      "model": "baseline",
+      "epsilon": 0.1,
+      "accuracy": 0.2235,
+      "n_test": 2000
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+model,epsilon,accuracy,n_test
+baseline,0.0,0.933,2000
+baseline,0.01,0.8085,2000
+baseline,0.02,0.675,2000
+baseline,0.05,0.4355,2000
+baseline,0.1,0.2235,2000

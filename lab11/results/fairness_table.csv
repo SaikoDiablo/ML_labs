@@ -1,0 +1,15 @@
+scenario,attribute,group,n,positives,accuracy,positive_rate,tpr,fpr
+baseline,sex,Female,3206,373,0.9329,0.078,0.5469,0.0162
+baseline,sex,Male,6563,1965,0.8207,0.2462,0.6117,0.09
+baseline,race,Amer-Indian-Eskimo,97,14,0.9278,0.1134,0.6429,0.0241
+baseline,race,Asian-Pac-Islander,292,78,0.8425,0.2329,0.641,0.0841
+baseline,race,Black,972,120,0.9218,0.0967,0.575,0.0293
+baseline,race,Other,84,9,0.9286,0.0595,0.4444,0.0133
+baseline,race,White,8324,2117,0.849,0.2028,0.6018,0.0667
+race_thresholds,sex,Female,3206,373,0.9295,0.082,0.5496,0.0205
+race_thresholds,sex,Male,6563,1965,0.8144,0.2433,0.5964,0.0924
+race_thresholds,race,Amer-Indian-Eskimo,97,14,0.8866,0.1959,0.7857,0.0964
+race_thresholds,race,Asian-Pac-Islander,292,78,0.8014,0.1781,0.4615,0.0748
+race_thresholds,race,Black,972,120,0.9043,0.1595,0.7583,0.0751
+race_thresholds,race,Other,84,9,0.9286,0.131,0.7778,0.0533
+race_thresholds,race,White,8324,2117,0.8467,0.195,0.582,0.063

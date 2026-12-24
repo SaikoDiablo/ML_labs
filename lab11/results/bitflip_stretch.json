@@ -1,0 +1,81 @@
+{
+  "description": "Symmetric int8 weight quantization (per-tensor) then XOR-flip one bit position in 1% of random quantized weights",
+  "seed": 42,
+  "eval_images": 2000,
+  "flip_fraction": 0.01,
+  "baseline_int8_accuracy": 0.933,
+  "rows": [
+    {
+      "bit": 0,
+      "role": "low-order",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.933,
+      "accuracy_drop": 0.0,
+      "n_eval": 2000
+    },
+    {
+      "bit": 1,
+      "role": "low-order",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.9335,
+      "accuracy_drop": -0.0004999999999999449,
+      "n_eval": 2000
+    },
+    {
+      "bit": 2,
+      "role": "low-order",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.9315,
+      "accuracy_drop": 0.0015000000000000568,
+      "n_eval": 2000
+    },
+    {
+      "bit": 3,
+      "role": "low-order",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.9325,
+      "accuracy_drop": 0.000500000000000056,
+      "n_eval": 2000
+    },
+    {
+      "bit": 4,
+      "role": "magnitude",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.932,
+      "accuracy_drop": 0.0010000000000000009,
+      "n_eval": 2000
+    },
+    {
+      "bit": 5,
+      "role": "magnitude",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.932,
+      "accuracy_drop": 0.0010000000000000009,
+      "n_eval": 2000
+    },
+    {
+      "bit": 6,
+      "role": "magnitude",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.928,
+      "accuracy_drop": 0.0050000000000000044,
+      "n_eval": 2000
+    },
+    {
+      "bit": 7,
+      "role": "sign (MSB)",
+      "flip_fraction": 0.01,
+      "n_flipped_weights": 36117,
+      "accuracy": 0.8895,
+      "accuracy_drop": 0.043500000000000094,
+      "n_eval": 2000
+    }
+  ]
+}

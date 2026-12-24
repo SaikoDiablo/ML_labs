@@ -1,0 +1,5 @@
+scenario,attribute,overall_accuracy,demographic_parity_difference,tpr_difference,fpr_difference,equalized_odds_difference
+baseline,sex,0.8575,0.1683,0.0648,0.0738,0.0738
+baseline,race,0.8575,0.1734,0.1984,0.0708,0.1984
+race_thresholds,sex,0.8522,0.1613,0.0468,0.072,0.072
+race_thresholds,race,0.8522,0.0649,0.3242,0.0431,0.3242

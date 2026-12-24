@@ -1,0 +1,70 @@
+{
+  "method": "FGSM adversarial fine-tuning from the Lab 8 baseline",
+  "args": {
+    "epochs": 2,
+    "lr": 0.0003,
+    "epsilon": 0.03,
+    "batch_size": 128,
+    "max_batches": 120,
+    "eval_limit": 2000,
+    "seed": 42
+  },
+  "seed": 42,
+  "test_images": 2000,
+  "eval_note": "first N Fashion-MNIST test images (CPU budget), same subset for baseline and adversarial model",
+  "epsilons": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3925592607508103,
+      "train_batch_acc": 0.8463541666666666,
+      "test_clean_acc": 0.922,
+      "seconds": 206.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2977112622310718,
+      "train_batch_acc": 0.8777994791666667,
+      "test_clean_acc": 0.926,
+      "seconds": 182.3
+    }
+  ],
+  "robust_rows": [
+    {
+      "model": "adversarial",
+      "epsilon": 0.0,
+      "accuracy": 0.926,
+      "n_test": 2000
+    },
+    {
+      "model": "adversarial",
+      "epsilon": 0.01,
+      "accuracy": 0.8885,
+      "n_test": 2000
+    },
+    {
+      "model": "adversarial",
+      "epsilon": 0.02,
+      "accuracy": 0.8385,
+      "n_test": 2000
+    },
+    {
+      "model": "adversarial",
+      "epsilon": 0.05,
+      "accuracy": 0.6805,
+      "n_test": 2000
+    },
+    {
+      "model": "adversarial",
+      "epsilon": 0.1,
+      "accuracy": 0.4385,
+      "n_test": 2000
+    }
+  ]
+}

@@ -21,9 +21,9 @@ from src.preprocessing import InputValidationError, prepare_image
 from src.utils import CLASSES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "baseline_mobilenetv3_small.pth"
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "hardened_mobilenetv3_small.pth"
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", str(DEFAULT_MODEL_PATH)))
-MODEL_VERSION = os.environ.get("MODEL_VERSION", "mobilenetv3-small-fp32")
+MODEL_VERSION = os.environ.get("MODEL_VERSION", "mobilenetv3-small-fp32-noise-aug")
 
 
 class PredictRequest(BaseModel):
