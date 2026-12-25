@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: trashnet-classifier
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: individual_project
+    buildCommand: "pip install --upgrade pip && pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install fastapi uvicorn pydantic numpy pillow scipy"
+    startCommand: "uvicorn src.api:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.8
