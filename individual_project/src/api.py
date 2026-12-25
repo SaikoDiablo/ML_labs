@@ -86,12 +86,28 @@ UPLOAD_PAGE = """<!doctype html>
     .result { margin-top: 16px; padding: 16px; background: #eef5ee; border-radius: 8px; }
     .label { font-size: 1.3rem; font-weight: 600; }
     ul { padding-left: 18px; }
+    .classes { background: #f4f8f4; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+    .classes h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    .classes ul { margin: 0; }
+    .note { font-size: 0.88rem; color: #555; margin-bottom: 0; }
   </style>
 </head>
 <body>
 <main>
   <h1>TrashNet Waste Classifier</h1>
   <p>Upload a JPEG or PNG photo of a single waste item and press Classify.</p>
+  <section class="classes">
+    <h2>What this model can classify</h2>
+    <ul>
+      <li><b>cardboard</b> - boxes and card packaging</li>
+      <li><b>glass</b> - bottles and jars</li>
+      <li><b>metal</b> - cans and metal containers</li>
+      <li><b>paper</b> - paper, newspaper, envelopes</li>
+      <li><b>plastic</b> - bottles, containers, plastic packaging</li>
+      <li><b>trash</b> - general non-recyclable waste</li>
+    </ul>
+    <p class="note">Only photos of these waste categories are meaningful. Other images (for example people, animals, or cars) will still be assigned one of these six labels and may get a high confidence score.</p>
+  </section>
   <input id="file" type="file" accept="image/jpeg,image/png">
   <img id="preview" alt="Selected image" hidden>
   <button id="go" type="button" disabled>Classify</button>

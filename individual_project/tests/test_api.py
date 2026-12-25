@@ -16,7 +16,10 @@ def test_home_page_has_upload_form(app_client):
     assert r.status_code == 200
     assert "text/html" in r.headers["content-type"]
     assert "TrashNet Waste Classifier" in r.text
+    assert "What this model can classify" in r.text
     assert 'type="file"' in r.text
+    for cls in CLASSES:
+        assert cls in r.text
 
 
 def test_health(app_client):

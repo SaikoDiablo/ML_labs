@@ -87,6 +87,10 @@ The live monitoring endpoint `GET /monitor/drift` checked the 200 most recent lo
 
 Retraining policy: trigger if there are 3 consecutive drift alerts or accuracy drops by more than 5%. With three consecutive alerts the policy returned `retrain: true`.
 
+### Individual project deployed prototype
+
+The individual project milestone deployed the TrashNet waste classifier as a FastAPI service on Render: https://trashnet-classifier.onrender.com/ (browser upload page at `/`, health check at `/health`, API docs at `/docs`). The live deployment and its before/after hardening results are documented in `individual_project/deployment_report.md`.
+
 ### Technical debt
 
 1. **Duplicated/assumed preprocessing contract.** The service accepts already-normalized inputs, while data loading and evaluation also normalize separately (`src/data.py` vs `src/preprocessing.py`). The contract is only implicit in code, so a client using a different normalization or range can silently produce wrong predictions (train/serve skew).

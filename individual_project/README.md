@@ -76,6 +76,8 @@ Corruption testing found Gaussian noise was the most serious weakness: the basel
 
 The trained MobileNetV3-Small is served by a FastAPI app that loads the checkpoint once at startup.
 
+**Live demo:** https://trashnet-classifier.onrender.com/ — open the page, upload a JPEG/PNG, and press Classify. Render's free instance may take 30-60 seconds to wake up after inactivity.
+
 ```powershell
 python scripts/build_reference.py
 uvicorn src.api:app --host 127.0.0.1 --port 8000

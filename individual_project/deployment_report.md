@@ -3,6 +3,8 @@
 ## 1. Goal
 The goal of this milestone was to turn the TrashNet baseline into a deployed prototype: a FastAPI inference service that loads the trained MobileNetV3-Small once, validates real image uploads, is covered by unit/API/regression tests and CI, is load-tested under concurrency, and has request logging, drift detection, alerting, and a retraining policy.
 
+**Live deployment:** https://trashnet-classifier.onrender.com/ (Render free web service; the browser upload page is at `/`, health at `/health`, and Swagger docs at `/docs`). The free instance sleeps when idle, so the first request after a pause can take 30-60 seconds.
+
 ## 2. Method
 The final artifact is `models/hardened_mobilenetv3_small.pth`, the Lab 11 noise-augmented fine-tune of the MobileNetV3-Small baseline (`models/baseline_mobilenetv3_small.pth` from the previous milestone). Clean test accuracy is 0.8789 (macro F1 0.8705, 6.23 MB), up from the baseline 0.8579/0.8426, and noise `sigma=0.10` accuracy rose from 0.3711 to 0.8237. The input schema is a base64-encoded JPEG or PNG of a single waste item (maximum 5 MB, minimum side 32 px). Images are converted to RGB, resized to 224x224, and normalized with ImageNet mean/std. The output schema is the predicted label, class id, confidence, six class probabilities, and the model version.
 
@@ -20,6 +22,7 @@ Monitoring builds a training reference from the mean pixel value of 300 training
 
 | Item | Result |
 |---|---|
+| Live deployment | https://trashnet-classifier.onrender.com/ (Render, free plan) |
 | Artifact | `models/hardened_mobilenetv3_small.pth` (6.23 MB, noise-augmented) |
 | Endpoints | `/health`, `/predict`, `/monitor/drift`, `/monitor/retraining-policy` |
 | Test suite | 20 passed (`results/ci_pass.txt`) |

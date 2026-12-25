@@ -5,4 +5,4 @@ tests/test_api.py::test_home_page_has_upload_form
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-20 passed, 1 warning in 23.99s
+20 passed, 1 warning in 28.64s
