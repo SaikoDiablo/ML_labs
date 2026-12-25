@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from src.model import build_model
@@ -66,6 +66,126 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+UPLOAD_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrashNet Waste Classifier</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f4; color: #1d2b1f; margin: 0; padding: 32px; }
+    main { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    input[type=file] { margin: 12px 0; }
+    img { display: block; max-width: 100%; max-height: 260px; border-radius: 8px; margin: 12px 0; }
+    button { background: #2e7d32; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 1rem; cursor: pointer; }
+    button:disabled { background: #9e9e9e; cursor: default; }
+    #status { min-height: 1.2em; color: #555; }
+    .result { margin-top: 16px; padding: 16px; background: #eef5ee; border-radius: 8px; }
+    .label { font-size: 1.3rem; font-weight: 600; }
+    ul { padding-left: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>TrashNet Waste Classifier</h1>
+  <p>Upload a JPEG or PNG photo of a single waste item and press Classify.</p>
+  <input id="file" type="file" accept="image/jpeg,image/png">
+  <img id="preview" alt="Selected image" hidden>
+  <button id="go" type="button" disabled>Classify</button>
+  <p id="status"></p>
+  <div id="result" class="result" hidden>
+    <div class="label" id="label"></div>
+    <div id="confidence"></div>
+    <ul id="probs"></ul>
+    <div id="version"></div>
+  </div>
+</main>
+<script>
+const input = document.getElementById("file");
+const button = document.getElementById("go");
+const preview = document.getElementById("preview");
+const statusEl = document.getElementById("status");
+const resultEl = document.getElementById("result");
+const labelEl = document.getElementById("label");
+const confidenceEl = document.getElementById("confidence");
+const probsEl = document.getElementById("probs");
+const versionEl = document.getElementById("version");
+
+input.addEventListener("change", () => {
+  const file = input.files[0];
+  resultEl.hidden = true;
+  statusEl.textContent = "";
+  if (!file) {
+    preview.hidden = true;
+    button.disabled = true;
+    return;
+  }
+  preview.src = URL.createObjectURL(file);
+  preview.hidden = false;
+  button.disabled = false;
+});
+
+button.addEventListener("click", async () => {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    statusEl.textContent = "Image is too large (maximum 5 MB).";
+    return;
+  }
+  button.disabled = true;
+  statusEl.textContent = "Classifying...";
+  resultEl.hidden = true;
+  try {
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+    const base64 = dataUrl.split(",")[1];
+    const res = await fetch("/predict", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({image_base64: base64})
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      statusEl.textContent = "Error: " + (data.detail || res.status);
+      return;
+    }
+    statusEl.textContent = "";
+    labelEl.textContent = data.prediction;
+    confidenceEl.textContent = "Confidence: " + (data.confidence * 100).toFixed(1) + "%";
+    versionEl.textContent = "Model: " + data.model_version;
+    probsEl.innerHTML = "";
+    data.probabilities
+      .map((p, i) => ({p, i}))
+      .sort((a, b) => b.p - a.p)
+      .forEach(({p, i}) => {
+        const li = document.createElement("li");
+        li.textContent = ["cardboard", "glass", "metal", "paper", "plastic", "trash"][i]
+          + ": " + (p * 100).toFixed(1) + "%";
+        probsEl.appendChild(li);
+      });
+    resultEl.hidden = false;
+  } catch (err) {
+    statusEl.textContent = "Request failed: " + err;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
+"""
+
+
+@app.get("/", response_class=HTMLResponse)
+def index():
+    return UPLOAD_PAGE
 
 
 @app.exception_handler(RequestValidationError)

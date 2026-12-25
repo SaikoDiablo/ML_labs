@@ -11,6 +11,14 @@ def sample_base64(golden_images):
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
+def test_home_page_has_upload_form(app_client):
+    r = app_client.get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "TrashNet Waste Classifier" in r.text
+    assert 'type="file"' in r.text
+
+
 def test_health(app_client):
     r = app_client.get("/health")
     assert r.status_code == 200

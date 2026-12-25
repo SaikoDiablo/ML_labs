@@ -85,6 +85,7 @@ Endpoints:
 
 | Endpoint | Method | Behavior |
 |---|---|---|
+| `/` | GET | Browser upload page: choose a JPEG/PNG, press Classify, see prediction and 6 probabilities |
 | `/health` | GET | status, model_loaded, model_version, image_size, classes |
 | `/predict` | POST | `{"image_base64": "<jpeg/png>"}` -> label, class_id, confidence, 6 probabilities |
 | `/monitor/drift` | GET | KS test + PSI against the training reference |
@@ -98,7 +99,7 @@ Invalid payloads (bad base64, non-image bytes, images under 32 px, payloads over
 python -m pytest -q
 ```
 
-19 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the baseline accuracy minus 0.02 (`0.8379`); the current hardened model scores `0.8789`.
+20 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the baseline accuracy minus 0.02 (`0.8379`); the current hardened model scores `0.8789`.
 
 ### Load test and offline benchmark
 
