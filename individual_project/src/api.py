@@ -106,7 +106,7 @@ UPLOAD_PAGE = """<!doctype html>
       <li><b>plastic</b> - bottles, containers, plastic packaging</li>
       <li><b>trash</b> - general non-recyclable waste</li>
     </ul>
-    <p class="note">Only photos of these waste categories are meaningful. Other images (for example people, animals, or cars) will still be assigned one of these six labels and may get a high confidence score.</p>
+    <p class="note">The model expects a photo of <b>one</b> waste item and returns a single label for the whole image. Mixed piles containing several materials (for example plastic, cans and paper together) are outside the training setup, so the result will usually reflect only the dominant material. Other images (for example people, animals, or cars) will still be assigned one of these six labels and may get a high confidence score.</p>
   </section>
   <input id="file" type="file" accept="image/jpeg,image/png">
   <img id="preview" alt="Selected image" hidden>

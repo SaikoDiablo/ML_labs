@@ -95,6 +95,8 @@ Endpoints:
 
 Invalid payloads (bad base64, non-image bytes, images under 32 px, payloads over 5 MB) return HTTP 400 with a clear message.
 
+The model was trained on TrashNet single-item photos and outputs one label per image. A photo showing a mix of materials (e.g. plastic bottles, metal cans and paper together) is outside that setup — the service still returns one class for the whole image, usually the dominant material, and cannot list several materials at once.
+
 ### Tests
 
 ```powershell
