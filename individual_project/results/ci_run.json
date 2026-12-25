@@ -2,6 +2,13 @@
   "workflow": "Individual project CI",
   "runs": [
     {
+      "run_id": 51628312115,
+      "commit": "6bbf187",
+      "conclusion": "success",
+      "url": "https://github.com/SaikoDiablo/ML_labs/actions/runs/51628312115",
+      "note": "Lab 11 noise-hardened model deployed"
+    },
+    {
       "run_id": 49632607309,
       "commit": "15dd82d",
       "conclusion": "success",
