@@ -122,9 +122,6 @@ I fixed this with 1 epoch of noise-augmented fine-tuning (AdamW, lr `3e-4`, 60% 
 The fix improved clean accuracy, noise robustness, blur robustness, and trash recall; brightness 0.5 stayed essentially flat (the only tiny regression). The hardened checkpoint became the deployed project model (`individual_project/models/hardened_mobilenetv3_small.pth`, default in `src/api.py`), all 19 project tests including the 380-image regression test pass, and the golden threshold (0.8379) is unchanged. Full tables and notes are in `results/project_hardening_notes.md`, `results/project_hardening_summary.json`, `results/project_fix_history.csv`, and `results/project_fix_summary.json`.
 
 ### Task 6 - Commit and optional stretch
-
-All Lab 11 work was committed and pushed to the GitHub repository as `SaikoDiablo` on `main`, including the lab folder (`src/`, `results/`, `report.md`) and the hardened project model updates.
-
 Optional stretch: I symmetrically quantized every convolution/linear weight tensor to int8 (per-tensor scale), verified that the dequantized model kept 93.30% accuracy on 2,000 test images, then flipped one bit position in 1% of randomly selected quantized weights (same positions for every bit test):
 
 | Bit position | Role | Accuracy (%) | Drop vs int8 baseline (pp) |
