@@ -1,6 +1,6 @@
 # TrashNet Waste Classification - Individual Project
 
-Classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`). This repo contains the baseline model, the deployed prototype milestone, and the Lab 11 noise-hardened model that is now the default service artifact.
+Classify TrashNet images into 6 recyclable waste categories (`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`). This repo contains the baseline model, the deployed prototype milestone, and the noise-hardened model that is now the default service artifact.
 
 ## Project goal
 - **Task:** Image classification for recyclable waste sorting.
@@ -68,7 +68,7 @@ Outputs:
 
 Baseline result: **test accuracy 0.8579**, macro F1 **0.8426**, test loss 0.5103 (380 test images).
 
-### Lab 11 hardening (noise robustness)
+###hardening (noise robustness)
 
 Corruption testing found Gaussian noise was the most serious weakness: the baseline fell from 0.8579 clean to 0.6079 at `sigma=0.05` and 0.3711 at `sigma=0.10`. Fine-tuning the baseline for 1 epoch with Gaussian-noise augmentation (`sigma ~ Uniform(0, 0.15)` for 60% of samples) produced `models/hardened_mobilenetv3_small.pth`, now the default model in `src/api.py`. Hardened test results: clean accuracy **0.8789**, macro F1 **0.8705**; noise `sigma=0.10` **0.8237**; noise `sigma=0.20` **0.6868** (baseline 0.2421); `trash` recall 0.60 -> 0.75. Full notes: `../lab11/results/project_hardening_notes.md`, summary `results/hardening_summary.json`, plot `results/hardening_corruption.png`.
 
