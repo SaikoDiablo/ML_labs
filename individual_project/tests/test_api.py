@@ -18,8 +18,22 @@ def test_home_page_has_upload_form(app_client):
     assert "TrashNet Waste Classifier" in r.text
     assert "What this model can classify" in r.text
     assert 'type="file"' in r.text
+    assert "No single-item photo handy?" in r.text
+    assert 'data-class="plastic"' in r.text
     for cls in CLASSES:
         assert cls in r.text
+
+
+def test_example_image_returns_jpeg(app_client):
+    r = app_client.get("/examples/plastic")
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "image/jpeg"
+    assert r.content[:2] == b"\xff\xd8"
+
+
+def test_example_image_unknown_class_returns_404(app_client):
+    r = app_client.get("/examples/banana")
+    assert r.status_code == 404
 
 
 def test_health(app_client):

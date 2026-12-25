@@ -76,7 +76,7 @@ Corruption testing found Gaussian noise was the most serious weakness: the basel
 
 The trained MobileNetV3-Small is served by a FastAPI app that loads the checkpoint once at startup.
 
-**Live demo:** https://trashnet-classifier.onrender.com/ — open the page, upload a JPEG/PNG, and press Classify. Render's free instance may take 30-60 seconds to wake up after inactivity.
+**Live demo:** https://trashnet-classifier.onrender.com/ — open the page, upload a JPEG/PNG, and press Classify. If you don't have a single-item photo handy, click one of the example buttons (plastic bottle, metal can, glass bottle) to load and classify a test photo. Render's free instance may take 30-60 seconds to wake up after inactivity.
 
 ```powershell
 python scripts/build_reference.py
@@ -89,6 +89,7 @@ Endpoints:
 |---|---|---|
 | `/` | GET | Browser upload page: choose a JPEG/PNG, press Classify, see prediction and 6 probabilities |
 | `/health` | GET | status, model_loaded, model_version, image_size, classes |
+| `/examples/{class}` | GET | Single-item test photo for `plastic`, `metal`, or `glass` used by the example buttons |
 | `/predict` | POST | `{"image_base64": "<jpeg/png>"}` -> label, class_id, confidence, 6 probabilities |
 | `/monitor/drift` | GET | KS test + PSI against the training reference |
 | `/monitor/retraining-policy` | GET | retraining decision from the alert log |
@@ -103,7 +104,7 @@ The model was trained on TrashNet single-item photos and outputs one label per i
 python -m pytest -q
 ```
 
-20 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the baseline accuracy minus 0.02 (`0.8379`); the current hardened model scores `0.8789`.
+22 tests: preprocessing unit tests, API tests with `TestClient`, monitoring/policy tests, and a regression test on the fixed 380-image test set. The regression threshold is the baseline accuracy minus 0.02 (`0.8379`); the current hardened model scores `0.8789`.
 
 ### Load test and offline benchmark
 

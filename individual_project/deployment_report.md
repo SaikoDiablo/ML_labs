@@ -25,7 +25,7 @@ Monitoring builds a training reference from the mean pixel value of 300 training
 | Live deployment | https://trashnet-classifier.onrender.com/ (Render, free plan) |
 | Artifact | `models/hardened_mobilenetv3_small.pth` (6.23 MB, noise-augmented) |
 | Endpoints | `/health`, `/predict`, `/monitor/drift`, `/monitor/retraining-policy` |
-| Test suite | 20 passed (`results/ci_pass.txt`) |
+| Test suite | 22 passed (`results/ci_pass.txt`) |
 | Regression test | 380 images, accuracy 0.8789 vs threshold 0.8379 -> pass |
 | Invalid input | HTTP 400 for bad base64, non-image bytes, tiny images, oversized payloads |
 

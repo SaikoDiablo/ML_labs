@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from src.model import build_model
@@ -24,6 +24,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "hardened_mobilenetv3_small.pth"
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", str(DEFAULT_MODEL_PATH)))
 MODEL_VERSION = os.environ.get("MODEL_VERSION", "mobilenetv3-small-fp32-noise-aug")
+EXAMPLES_DIR = PROJECT_ROOT / "tests" / "data" / "golden"
 
 
 class PredictRequest(BaseModel):
@@ -90,6 +91,11 @@ UPLOAD_PAGE = """<!doctype html>
     .classes h2 { font-size: 1.05rem; margin: 0 0 8px; }
     .classes ul { margin: 0; }
     .note { font-size: 0.88rem; color: #555; margin-bottom: 0; }
+    .examples-box { margin: 14px 0 4px; }
+    .examples-box h2 { font-size: 1.05rem; margin: 0 0 4px; }
+    .examples { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+    .examples button { background: #eef5ee; color: #1d2b1f; border: 1px solid #b9cdb9; padding: 8px 12px; font-size: 0.9rem; }
+    .examples button:disabled { background: #e0e0e0; color: #777; border-color: #ccc; }
   </style>
 </head>
 <body>
@@ -107,6 +113,15 @@ UPLOAD_PAGE = """<!doctype html>
       <li><b>trash</b> - general non-recyclable waste</li>
     </ul>
     <p class="note">The model expects a photo of <b>one</b> waste item and returns a single label for the whole image. Mixed piles containing several materials (for example plastic, cans and paper together) are outside the training setup, so the result will usually reflect only the dominant material. Other images (for example people, animals, or cars) will still be assigned one of these six labels and may get a high confidence score.</p>
+  </section>
+  <section class="examples-box">
+    <h2>No single-item photo handy?</h2>
+    <p class="note">Click one of these single-item photos to load it and classify it:</p>
+    <div class="examples">
+      <button type="button" class="example" data-class="plastic">Plastic bottle</button>
+      <button type="button" class="example" data-class="metal">Metal can</button>
+      <button type="button" class="example" data-class="glass">Glass bottle</button>
+    </div>
   </section>
   <input id="file" type="file" accept="image/jpeg,image/png">
   <img id="preview" alt="Selected image" hidden>
@@ -130,28 +145,35 @@ const confidenceEl = document.getElementById("confidence");
 const probsEl = document.getElementById("probs");
 const versionEl = document.getElementById("version");
 
-input.addEventListener("change", () => {
-  const file = input.files[0];
+const exampleButtons = document.querySelectorAll(".example");
+let currentFile = null;
+
+function setBusy(busy) {
+  button.disabled = busy || !currentFile;
+  exampleButtons.forEach((b) => { b.disabled = busy; });
+}
+
+function selectFile(file) {
+  currentFile = file;
   resultEl.hidden = true;
   statusEl.textContent = "";
   if (!file) {
     preview.hidden = true;
-    button.disabled = true;
+    setBusy(false);
     return;
   }
   preview.src = URL.createObjectURL(file);
   preview.hidden = false;
-  button.disabled = false;
-});
+  setBusy(false);
+}
 
-button.addEventListener("click", async () => {
-  const file = input.files[0];
+async function classifyFile(file) {
   if (!file) return;
   if (file.size > 5 * 1024 * 1024) {
     statusEl.textContent = "Image is too large (maximum 5 MB).";
     return;
   }
-  button.disabled = true;
+  setBusy(true);
   statusEl.textContent = "Classifying...";
   resultEl.hidden = true;
   try {
@@ -190,8 +212,35 @@ button.addEventListener("click", async () => {
   } catch (err) {
     statusEl.textContent = "Request failed: " + err;
   } finally {
-    button.disabled = false;
+    setBusy(false);
   }
+}
+
+input.addEventListener("change", () => {
+  selectFile(input.files[0] || null);
+});
+
+button.addEventListener("click", () => {
+  classifyFile(currentFile);
+});
+
+exampleButtons.forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    setBusy(true);
+    statusEl.textContent = "Loading example...";
+    resultEl.hidden = true;
+    try {
+      const res = await fetch("/examples/" + btn.dataset.class);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      input.value = "";
+      selectFile(new File([blob], btn.dataset.class + "_example.jpg", {type: "image/jpeg"}));
+      await classifyFile(currentFile);
+    } catch (err) {
+      statusEl.textContent = "Could not load example: " + err;
+      setBusy(false);
+    }
+  });
 });
 </script>
 </body>
@@ -202,6 +251,16 @@ button.addEventListener("click", async () => {
 @app.get("/", response_class=HTMLResponse)
 def index():
     return UPLOAD_PAGE
+
+
+@app.get("/examples/{class_name}")
+def example_image(class_name: str):
+    if class_name not in CLASSES:
+        raise HTTPException(status_code=404, detail="Unknown class")
+    path = EXAMPLES_DIR / f"{class_name}_000.jpg"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Example image not found")
+    return FileResponse(path, media_type="image/jpeg")
 
 
 @app.exception_handler(RequestValidationError)
