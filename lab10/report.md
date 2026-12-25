@@ -89,7 +89,7 @@ Retraining policy: trigger if there are 3 consecutive drift alerts or accuracy d
 
 ### Individual project deployed prototype
 
-The individual project milestone deployed the TrashNet waste classifier as a FastAPI service on Render: https://trashnet-classifier.onrender.com/ (browser upload page at `/`, health check at `/health`, API docs at `/docs`). The live deployment and its before/after hardening results are documented in `individual_project/deployment_report.md`.
+The individual project milestone deployed the TrashNet waste classifier as a FastAPI service on Render: https://trashnet-classifier.onrender.com/ (browser upload page at `/`, health check at `/health`, API docs at `/docs`). The live deployment and its before/after hardening results are documented in `individual_project/deployment_report.md`. The deployed service predicts one class per image, so mixed-material photos are outside scope and the upload page states this.
 
 ### Technical debt
 
